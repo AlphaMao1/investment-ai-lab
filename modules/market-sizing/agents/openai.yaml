@@ -1,0 +1,7 @@
+interface:
+  display_name: "Market Sizing"
+  short_description: "Build source-backed, formula-driven TAM/SAM/SOM workbooks."
+  default_prompt: "Use $market-sizing to define this market and build an auditable Excel TAM/SAM/SOM model."
+
+policy:
+  allow_implicit_invocation: true

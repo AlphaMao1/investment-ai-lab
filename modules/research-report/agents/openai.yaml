@@ -1,0 +1,6 @@
+interface:
+  display_name: "公司与行业研究"
+  short_description: "追踪实际机制、交易与证据，形成读者可复核的行业和投资判断"
+  default_prompt: "请使用 $research-report 完成这项公司、行业或投资研究。沿实际对象把必要概念、证据和中间推理接起来，让读者能够从正文推出关键判断。"
+policy:
+  allow_implicit_invocation: true

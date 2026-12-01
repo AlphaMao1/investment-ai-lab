@@ -1,0 +1,4 @@
+interface:
+  display_name: "反向现金流估值"
+  short_description: "基于公开披露解释上市公司现价对应的经营条件，并检验现金流与关键约束"
+  default_prompt: "使用 $reverse-valuation，根据公开披露分析指定上市公司的现价对应哪些经营条件，按需要拆解业务，并给出可复核的中文结果。"
