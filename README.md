@@ -4,35 +4,37 @@
   <img alt="Investment AI Lab" src="./assets/banner_light.png" width="100%">
 </picture>
 
-面向基本面投资研究与金融 Agent 工程的作品集与方法论中枢。聚合独立开源系统、可复算轻量研究模块，以及未开源生产系统的脱敏架构说明。
+**English** | [简体中文](README.zh-CN.md)
 
-**核心设计原则（Design Guardrails）**
-- **人类认知主权**：判断、假设与反证条件归人类所有；AI 通过隔离回合与沙盘 Diff 提出可审计建议，绝不静默覆盖底稿。
-- **确定性计算边界**：凡涉及财务运算、公式链、折现求解与单位量纲，全部由确定性代码（38 位 `Decimal` / Python / Excel 公式）执行，模型不口算数字。
-- **一手证据锚定**：所有节点、参数与结论必须绑定公开一手出处与时点；缺失数据显式暴露为缺口，不靠模型常识补齐。
+A curated portfolio and methodology hub for fundamental investment research and deterministic AI agent engineering — uniting independent open-source systems, reproducible research modules, and sanitized architecture briefs for private production systems.
+
+**Core Design Guardrails**
+- **Human Cognitive Sovereignty**: Theses, assumptions, and falsifiers belong to the analyst; external AI agents propose changes through isolated rounds and sandbox diffs — never silent overwrites.
+- **Deterministic Computation Boundary**: Financial schedules, Excel formula chains, DCF root-finding, and unit/dimension validation execute in deterministic code (`Decimal` / Python / Excel formulas), never LLM arithmetic.
+- **Primary Source Anchoring**: Every node, parameter, and conclusion binds to primary disclosures with explicit timestamps; missing evidence surfaces as explicit gaps rather than model guesses.
 
 ---
 
-### 系统版图
+### System Map
 
 ```mermaid
 flowchart LR
-    subgraph D["1. 赛道与项目发现"]
-      TM["technology-mapping<br/>硬科技源流图谱"]
-      PM["primary-market-sourcing<br/>一级 Mapping & 路由 (Private)"]
+    subgraph D["1. Sector & Deal Discovery"]
+      TM["technology-mapping<br/>Deep-Tech Lineage Atlas"]
+      PM["primary-market-sourcing<br/>Primary Mapping & Routing (Private)"]
     end
-    subgraph Q["2. 定量测算与估值"]
-      MS["market-sizing<br/>Excel 公式链 TAM/SAM/SOM"]
-      RV["reverse-valuation<br/>预期投资反向 DCF"]
+    subgraph Q["2. Quantitative Sizing & Valuation"]
+      MS["market-sizing<br/>Formula-First Excel TAM/SAM/SOM"]
+      RV["reverse-valuation<br/>Expectations Investing Reverse DCF"]
     end
-    subgraph R["3. 深度研究与持仓跟踪"]
-      RS["research-studio<br/>本地优先投研工作台 + MCP"]
-      PR["progressive-investment-research<br/>可累积认知模型 Dossier"]
-      RR["research-report<br/>证据链深度研报工作法"]
-      PTM["position-thesis-monitor<br/>持仓论点与行情统一证据流"]
+    subgraph R["3. Deep Research & Position Monitoring"]
+      RS["research-studio<br/>Local-First Workbench + MCP"]
+      PR["progressive-investment-research<br/>Cumulative Dossier Model"]
+      RR["research-report<br/>Evidence-Anchored Research Method"]
+      PTM["position-thesis-monitor<br/>Filings + Price Unified Evidence Flow"]
     end
-    subgraph O["4. 买方交付闭环 (Private)"]
-      BD["buyside-delivery-pipeline<br/>单一事实源 + OOXML/PPTX"]
+    subgraph O["4. Buy-Side Delivery Pipeline (Private)"]
+      BD["buyside-delivery-pipeline<br/>Single Source of Truth + OOXML/PPTX"]
     end
 
     D --> R
@@ -42,17 +44,17 @@ flowchart LR
 
 ---
 
-### 一、独立开源系统（Independent Repositories）
+### 1. Independent Open-Source Systems
 
-以下项目各自拥有独立代码仓、依赖与测试套件，本仓仅作统一架构索引与样张展示：
+Each system maintains its own canonical repository, dependencies, and test suite; this hub indexes them in a single workflow view:
 
-| 项目 | 解决的投研 / 工程痛点 | 核心防幻觉与工程机制 | 形态 |
+| Repository | Investment / Engineering Problem Solved | Key Anti-Hallucination & Engineering Guardrails | Stack |
 | :--- | :--- | :--- | :--- |
-| **[research-studio](https://github.com/AlphaMao1/research-studio)** | 解决“AI 聊天框侵入底稿、静默篡改判断、混用 ARR 与季度 GAAP 收入及口算出错”的核心痛点 | 纯文本 Git 信念台账（不可变 `supersedes` 演变链 + 反证条件）；38 位 `Decimal` 多期经营模型与量纲校验；Loopback 无状态 MCP（11 工具）+ 沙盘 Model Diff 与一键原子撤销；含 Anthropic IPO (`NASDAQ: ANT`) 与澜起 (`688008.SH`) 离线沙盒 | 全栈应用<br>Python + React 19 + DuckDB |
-| **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping)** | 硬科技赛道研究常停留在零散融资新闻，难以厘清学术师承、大科学装置溢出与商业化派系 | 唯一 Canonical JSON 驱动 Graphviz 全景图 + 16:9 麦肯锡泳道图双模态渲染；`relation_strength` 与 `evidence_confidence` 双轴正交隔离，无 `source_refs` 禁止入图；接入 OpenAlex + Wikidata P184 | 独立开源 Skill<br>60★ · Python + Graphviz |
-| **[progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research)** | AI 生成的研报多为一次性消耗品，多轮研究后判断漂移、上下文丢失 | 维护人类可直接恢复的 `Current Model`、`model-map`、`open-questions` 与 `update-log`；关键信号与假设单一事实源注册表，禁止多口径复制 | 独立开源 Skill<br>10★ · Dossier 协议 |
+| **[research-studio](https://github.com/AlphaMao1/research-studio)** | Eliminates embedded LLM chatboxes that overwrite theses, mix run-rate ARR with quarterly GAAP revenue, and hallucinate financial math | Git-native belief ledger (immutable `supersedes` chains + falsifiers); 38-digit `Decimal` multi-period engine with unit & `measure_kind` enforcement; stateless loopback MCP (11 tools) + Sandbox Model Diff & 1-click Atomic Undo; bundled offline sandbox (`NASDAQ: ANT` & `688008.SH`) | Full-Stack App<br>Python + React 19 + DuckDB |
+| **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping)** | Deep-tech research often stops at fragmented funding news instead of tracing academic lineage, national-lab spin-offs, and technical divergence | Single Canonical JSON driving dual-mode Graphviz Atlas + 16:9 slide swimlanes; orthogonal `relation_strength` × `evidence_confidence` axes (no `source_refs`, no node); OpenAlex + Wikidata P184 lookup | Standalone Skill<br>60★ · Python + Graphviz |
+| **[progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research)** | Prevents AI research reports from becoming disposable artifacts that lose thesis history and context across research rounds | Human-recoverable `Current Model`, `model-map`, `open-questions`, and `update-log`; single-source-of-truth P0/P1 signal & assumption registry | Standalone Skill<br>10★ · Dossier Protocol |
 
-#### 旗舰工作台与图谱实景
+#### Flagship Workbench & Tech Lineage Exhibits
 
 <p>
   <img src="./showcase/exhibit_01_research_studio.png" alt="Research Studio Live Workbench" width="100%">
@@ -63,18 +65,18 @@ flowchart LR
 
 ---
 
-### 二、轻量开源投研模块（`modules/`）
+### 2. Open-Source Research Modules (`modules/`)
 
-以下模块在本仓维护**唯一代码主源**（支持标准 `SKILL.md` Agent 宿主直接加载）：
+Lightweight, reusable modules maintained here as their **single canonical source** (compatible with standard `SKILL.md` agent hosts):
 
-| 模块 | 解决的投研痛点 | 防幻觉 / 确定性机制 | 目录 |
+| Module | Investment Problem Solved | Deterministic / Anti-Hallucination Mechanism | Path |
 | :--- | :--- | :--- | :--- |
-| **Reverse Valuation** | 传统 DCF 易沦为调参凑目标价；需先看懂当前市值隐含了怎样的经营条件 | 基于 Mauboussin & Rappaport《预期投资》；纯 Python 标准库实现条件化预测期、连续求根与增长等值组合；价格与现金流口径强制对齐 | [`modules/reverse-valuation/`](./modules/reverse-valuation/) |
-| **Market Sizing** | 市场测算常见硬编码拍脑袋数字与伪精确 Monte Carlo | 五维市场边界锁定后才建模型；Excel 首页强制「核心结论」且全公式承载，`workbook_qa.py` 校验断链与常数；交叉验证用于暴露口径差异而非强行调平 | [`modules/market-sizing/`](./modules/market-sizing/) |
-| **Position Thesis Monitor** | 二级持仓跟踪易在公告与行情噪音中忘掉原始买入理由与止损条件 | 将定期报告/新闻与日线行情纳入统一证据流；程序负责采集、水位、分块与极端风险计算，两阶段先判范围再判方向，绝不把跳过编成结论 | [`modules/position-thesis-monitor/`](./modules/position-thesis-monitor/) |
-| **Research Report** | AI 研报常堆砌宏观套话、跳步推导，读者无法沿正文复算 | 强制围绕单一可追踪经营对象建立因果与比较；要求每个关键跳转给出取证条件与可复算量级；附公开半导体与 Agent 供应链原创案例（10 张机制图） | [`modules/research-report/`](./modules/research-report/) |
+| **Reverse Valuation** | Traditional DCF often degenerates into curve-fitting a target price; analysts first need to unpack what operating path today's stock price implies | Built on Mauboussin & Rappaport's *Expectations Investing*; zero-dependency Python stdlib solver for market-implied forecast periods, root-finding, and equivalent growth/margin combinations | [`modules/reverse-valuation/`](./modules/reverse-valuation/) |
+| **Market Sizing** | Sizing models frequently hide hardcoded assumptions behind false-precision Monte Carlo outputs | Locks five-axis market boundaries before modeling; Sheet 1 enforces a formula-driven Executive Overview verified by `workbook_qa.py`; cross-checks expose scope gaps rather than forcing agreement | [`modules/market-sizing/`](./modules/market-sizing/) |
+| **Position Thesis Monitor** | Live holding monitoring easily drowns original buy theses and stop-loss criteria in daily news and price noise | Merges filings/transcripts and daily market bars into one unified evidence stream; deterministic code manages chunking, watermarks, and extreme-risk triggers with two-stage scope-before-direction checks | [`modules/position-thesis-monitor/`](./modules/position-thesis-monitor/) |
+| **Research Report** | AI research prose often stacks macro clichés and skips intermediate causal steps so readers cannot audit conclusions | Anchors causal chains and comparisons on a single traceable operating unit; includes an original public-market semiconductor & personal-agent supply-chain case study (10 mechanism figures) | [`modules/research-report/`](./modules/research-report/) |
 
-#### 定量估值与测算样张（全部基于公开市场数据）
+#### Valuation & Sizing Exhibits (Public Market Data Only)
 
 <p>
   <img src="./showcase/exhibit_03_reverse_dcf.png" alt="Palantir Reverse DCF Showcase" width="100%">
@@ -85,22 +87,22 @@ flowchart LR
 
 ---
 
-### 三、未开源系统与在研架构（`architecture/`）
+### 3. Private & In-Development System Architecture (`architecture/`)
 
-出于数据合规、机构交付边界或持续迭代考虑，以下系统暂不公开源码，仅以 **1 页纸架构说明 + 脱敏/合成样张** 展示核心工程设计：
+For compliance, institutional boundaries, or active-development status, source code for the systems below remains private; each brief documents the system architecture, guardrails, and sanitized/synthetic exhibits:
 
-| 系统 | 状态 | 核心机制摘要 | 架构页 |
+| System | Status | Core Engineering Summary | Architecture Brief |
 | :--- | :--- | :--- | :--- |
-| **买方单一事实源与原生交付流水线** | `Private · Production` | `project-facts.current.json` 单一事实控制面 + `base_facts_hash` 写保护；写前一手源快检 Gate；原生 OOXML Track Changes（100% 保留人工修改与脚注）；16:9 原生可编辑 PPTX 与真机渲染 QA | [`buyside-delivery-pipeline.md`](./architecture/buyside-delivery-pipeline.md) |
-| **一级市场多源行业 Mapping 与 Sourcing 引擎** | `Private · Active Dev` | `<600` 行声明式 YAML 采集引擎（`WindowWatermark` 水位 + `raw_sha256` 哈希存证 + 严守站点门禁）；本地 VCF 与公开投融资图谱三度以内防占位路由；19 列单表一键导出 | [`primary-market-sourcing.md`](./architecture/primary-market-sourcing.md) |
-| **公开市场 30 日多源边际变化雷达** | `In Development` | 面向公开上市公司与赛道的跨信源 30 日增量扫描、证据去重与边际变化聚类底座 | [`marginal-change-radar.md`](./architecture/marginal-change-radar.md) |
+| **Buy-Side Single Source of Truth & Native Delivery Pipeline** | `Private · Production` | Canonical `project-facts.current.json` control plane with `base_facts_hash` write guards; pre-draft primary-source fact gate; native OOXML Track Changes preserving human edits & footnotes; 16:9 editable PPTX & COM render QA | [`buyside-delivery-pipeline.md`](./architecture/buyside-delivery-pipeline.md) |
+| **Primary-Market Multi-Source Mapping & Sourcing Engine** | `Private · Active Dev` | `<600`-line Python engine over declarative YAML recipes (`WindowWatermark` + `raw_sha256` hashing + strict login-gate compliance); ≤3-degree anti-placeholder routing; single-table 19-column XLSX/CSV/JSON/MD delivery | [`primary-market-sourcing.md`](./architecture/primary-market-sourcing.md) |
+| **30-Day Multi-Source Marginal Change Radar** | `In Development` | Platform-agnostic 30-day incremental scanner and thesis-relevant marginal-change clusterer for listed equities and public-market sectors | [`marginal-change-radar.md`](./architecture/marginal-change-radar.md) |
 
 ---
 
-### 快速安装轻量模块（Agent Skills）
+### Quick Install (`SKILL.md` Agent Hosts)
 
-在支持 `SKILL.md` 的 Agent 宿主（Codex / Claude Code / Kiro / Antigravity）中可直接引用本仓 `modules/<name>`，或独立克隆上方对应项目仓。
+Point any `SKILL.md`-compatible agent host (Codex / Claude Code / Kiro / Antigravity) to `modules/<name>` in this repository, or install the standalone repositories linked above directly.
 
 ---
 
-*本仓库所有公开案例、数据表与视觉样张均基于公开市场披露、公开学术数据库或标注为合成的虚拟样例，不构成任何投资建议。*
+*All public cases, tables, and visual exhibits in this repository rely exclusively on public market disclosures, public academic databases, or clearly labeled synthetic examples. Nothing herein constitutes investment advice.*
