@@ -60,7 +60,7 @@ Each system maintains its own canonical repository, dependencies, and test suite
   <img src="./showcase/exhibit_01_research_studio.png" alt="Research Studio Live Workbench" width="100%">
 </p>
 <p>
-  <img src="./showcase/exhibit_02_tech_mapping.png" alt="Magnetic Confinement Fusion Technology Map" width="100%">
+  <a href="https://github.com/AlphaMao1/AlphaMao-technology-mapping"><img src="./showcase/exhibit_02_tech_mapping.png" alt="Magnetic Confinement Fusion Technology Map" width="100%"></a>
 </p>
 
 ---
@@ -71,7 +71,7 @@ Lightweight, reusable modules maintained here as their **single canonical source
 
 | Module | Investment Problem Solved | Deterministic / Anti-Hallucination Mechanism | Path |
 | :--- | :--- | :--- | :--- |
-| **Reverse Valuation** | Traditional DCF often degenerates into curve-fitting a target price; analysts first need to unpack what operating path today's stock price implies | Built on Mauboussin & Rappaport's *Expectations Investing*; zero-dependency Python stdlib solver for market-implied forecast periods, root-finding, and equivalent growth/margin combinations | [`modules/reverse-valuation/`](./modules/reverse-valuation/) |
+| **Reverse Valuation** | Traditional DCF often degenerates into curve-fitting a target price; analysts first need to unpack what operating path today's stock price implies | Built on Mauboussin & Rappaport's *Expectations Investing*; zero-dependency Python stdlib solver for market-implied forecast periods, root-finding, and equivalent growth/margin combinations | [`modules/reverse-valuation/`](./modules/reverse-valuation/)<br>[Live PLTR Case](https://alphamao1.github.io/palantir-reverse-dcf-report/) |
 | **Market Sizing** | Sizing models frequently hide hardcoded assumptions behind false-precision Monte Carlo outputs | Locks five-axis market boundaries before modeling; Sheet 1 enforces a formula-driven Executive Overview verified by `workbook_qa.py`; cross-checks expose scope gaps rather than forcing agreement | [`modules/market-sizing/`](./modules/market-sizing/) |
 | **Position Thesis Monitor** | Live holding monitoring easily drowns original buy theses and stop-loss criteria in daily news and price noise | Merges filings/transcripts and daily market bars into one unified evidence stream; deterministic code manages chunking, watermarks, and extreme-risk triggers with two-stage scope-before-direction checks | [`modules/position-thesis-monitor/`](./modules/position-thesis-monitor/) |
 | **Research Report** | AI research prose often stacks macro clichés and skips intermediate causal steps so readers cannot audit conclusions | Anchors causal chains and comparisons on a single traceable operating unit; includes an original public-market semiconductor & personal-agent supply-chain case study (10 mechanism figures) | [`modules/research-report/`](./modules/research-report/) |
@@ -81,10 +81,10 @@ Lightweight, reusable modules maintained here as their **single canonical source
 Live interactive reverse DCF companion showcase: **[Palantir Reverse DCF Interactive Report](https://alphamao1.github.io/palantir-reverse-dcf-report/)** ([source repository](https://github.com/AlphaMao1/palantir-reverse-dcf-report)).
 
 <p>
-  <img src="./showcase/exhibit_03_reverse_dcf.png" alt="Palantir Reverse DCF Showcase" width="100%">
+  <a href="https://alphamao1.github.io/palantir-reverse-dcf-report/"><img src="./showcase/exhibit_03_reverse_dcf.png" alt="Palantir Reverse DCF Showcase" width="100%"></a>
 </p>
 <p>
-  <img src="./showcase/exhibit_04_market_sizing.png" alt="Market Sizing Formula-First Overview" width="100%">
+  <a href="./modules/market-sizing/"><img src="./showcase/exhibit_04_market_sizing.png" alt="Market Sizing Formula-First Overview" width="100%"></a>
 </p>
 
 ---
@@ -128,3 +128,5 @@ npx skills add AlphaMao1/investment-ai-lab --skill research-report
 ---
 
 *All public cases, tables, and visual exhibits in this repository rely exclusively on public market disclosures, public academic databases, or clearly labeled synthetic examples. Nothing herein constitutes investment advice.*
+
+*More open-source systems & agent workflows at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [AlphaMao_Skills](https://github.com/AlphaMao1/AlphaMao_Skills) · [MIT License](LICENSE).*

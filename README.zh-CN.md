@@ -60,7 +60,7 @@ flowchart LR
   <img src="./showcase/exhibit_01_research_studio.png" alt="Research Studio Live Workbench" width="100%">
 </p>
 <p>
-  <img src="./showcase/exhibit_02_tech_mapping.png" alt="Magnetic Confinement Fusion Technology Map" width="100%">
+  <a href="https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.zh-CN.md"><img src="./showcase/exhibit_02_tech_mapping.png" alt="Magnetic Confinement Fusion Technology Map" width="100%"></a>
 </p>
 
 ---
@@ -71,7 +71,7 @@ flowchart LR
 
 | 模块 | 解决的投研痛点 | 防幻觉 / 确定性机制 | 目录 |
 | :--- | :--- | :--- | :--- |
-| **Reverse Valuation** | 传统 DCF 易沦为调参凑目标价；需先看懂当前市值隐含了怎样的经营条件 | 基于 Mauboussin & Rappaport《预期投资》；纯 Python 标准库实现条件化预测期、连续求根与增长等值组合；价格与现金流口径强制对齐 | [`modules/reverse-valuation/`](./modules/reverse-valuation/) |
+| **Reverse Valuation** | 传统 DCF 易沦为调参凑目标价；需先看懂当前市值隐含了怎样的经营条件 | 基于 Mauboussin & Rappaport《预期投资》；纯 Python 标准库实现条件化预测期、连续求根与增长等值组合；价格与现金流口径强制对齐 | [`modules/reverse-valuation/`](./modules/reverse-valuation/)<br>[Palantir 在线案例](https://alphamao1.github.io/palantir-reverse-dcf-report/) |
 | **Market Sizing** | 市场测算常见硬编码拍脑袋数字与伪精确 Monte Carlo | 五维市场边界锁定后才建模型；Excel 首页强制「核心结论」且全公式承载，`workbook_qa.py` 校验断链与常数；交叉验证用于暴露口径差异而非强行调平 | [`modules/market-sizing/`](./modules/market-sizing/) |
 | **Position Thesis Monitor** | 二级持仓跟踪易在公告与行情噪音中忘掉原始买入理由与止损条件 | 将定期报告/新闻与日线行情纳入统一证据流；程序负责采集、水位、分块与极端风险计算，两阶段先判范围再判方向，绝不把跳过编成结论 | [`modules/position-thesis-monitor/`](./modules/position-thesis-monitor/) |
 | **Research Report** | AI 研报常堆砌宏观套话、跳步推导，读者无法沿正文复算 | 强制围绕单一可追踪经营对象建立因果与比较；要求每个关键跳转给出取证条件与可复算量级；附公开半导体与 Agent 供应链原创案例（10 张机制图） | [`modules/research-report/`](./modules/research-report/) |
@@ -81,10 +81,10 @@ flowchart LR
 配套在线反向估值交互案例：**[Palantir 反向 DCF 在线交互报告](https://alphamao1.github.io/palantir-reverse-dcf-report/)**（[源码仓库](https://github.com/AlphaMao1/palantir-reverse-dcf-report)）。
 
 <p>
-  <img src="./showcase/exhibit_03_reverse_dcf.png" alt="Palantir Reverse DCF Showcase" width="100%">
+  <a href="https://alphamao1.github.io/palantir-reverse-dcf-report/"><img src="./showcase/exhibit_03_reverse_dcf.png" alt="Palantir Reverse DCF Showcase" width="100%"></a>
 </p>
 <p>
-  <img src="./showcase/exhibit_04_market_sizing.png" alt="Market Sizing Formula-First Overview" width="100%">
+  <a href="./modules/market-sizing/"><img src="./showcase/exhibit_04_market_sizing.png" alt="Market Sizing Formula-First Overview" width="100%"></a>
 </p>
 
 ---
@@ -128,3 +128,5 @@ npx skills add AlphaMao1/investment-ai-lab --skill research-report
 ---
 
 *本仓库所有公开案例、数据表与视觉样张均基于公开市场披露、公开学术数据库或标注为合成的虚拟样例，不构成任何投资建议。*
+
+*更多开源系统与 Agent 工作流见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [AlphaMao_Skills](https://github.com/AlphaMao1/AlphaMao_Skills/blob/main/README.zh-CN.md) · [MIT License](LICENSE)。*
