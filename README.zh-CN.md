@@ -50,7 +50,7 @@ flowchart LR
 
 | 项目 | 解决的投研 / 工程痛点 | 核心防幻觉与工程机制 | 形态 |
 | :--- | :--- | :--- | :--- |
-| **[research-studio](https://github.com/AlphaMao1/research-studio)** | 解决“AI 聊天框侵入底稿、静默篡改判断、混用 ARR 与季度 GAAP 收入及口算出错”的核心痛点 | 纯文本 Git 信念台账（不可变 `supersedes` 演变链 + 反证条件）；38 位 `Decimal` 多期经营模型与量纲校验；Loopback 无状态 MCP（11 工具）+ 沙盘 Model Diff 与一键原子撤销；含 Anthropic IPO (`NASDAQ: ANT`) 与澜起 (`688008.SH`) 离线沙盒 | 全栈应用<br>Python + React 19 + DuckDB |
+| **research-studio** *（暂留私有 · 即将开源）* | 解决“AI 聊天框侵入底稿、静默篡改判断、混用 ARR 与季度 GAAP 收入及口算出错”的核心痛点 | 纯文本 Git 信念台账（不可变 `supersedes` 演变链 + 反证条件）；38 位 `Decimal` 多期经营模型与量纲校验；Loopback 无状态 MCP（11 工具）+ 沙盘 Model Diff 与一键原子撤销；含 Anthropic IPO (`NASDAQ: ANT`) 与澜起 (`688008.SH`) 离线沙盒 | 全栈应用<br>Python + React 19 + DuckDB |
 | **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.zh-CN.md)** | 硬科技赛道研究常停留在零散融资新闻，难以厘清学术师承、大科学装置溢出与商业化派系 | 唯一 Canonical JSON 驱动 Graphviz 全景图 + 16:9 麦肯锡泳道图双模态渲染；`relation_strength` 与 `evidence_confidence` 双轴正交隔离，无 `source_refs` 禁止入图；接入 OpenAlex + Wikidata P184 | 独立开源 Skill<br>60★ · Python + Graphviz |
 | **[progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research/blob/main/README.zh-CN.md)** | AI 生成的研报多为一次性消耗品，多轮研究后判断漂移、上下文丢失 | 维护人类可直接恢复的 `Current Model`、`model-map`、`open-questions` 与 `update-log`；关键信号与假设单一事实源注册表，禁止多口径复制 | 独立开源 Skill<br>10★ · Dossier 协议 |
 
@@ -78,6 +78,8 @@ flowchart LR
 
 #### 定量估值与测算样张（全部基于公开市场数据）
 
+配套在线反向估值交互案例：**[Palantir 反向 DCF 在线交互报告](https://alphamao1.github.io/palantir-reverse-dcf-report/)**（[源码仓库](https://github.com/AlphaMao1/palantir-reverse-dcf-report)）。
+
 <p>
   <img src="./showcase/exhibit_03_reverse_dcf.png" alt="Palantir Reverse DCF Showcase" width="100%">
 </p>
@@ -101,7 +103,27 @@ flowchart LR
 
 ### 快速安装轻量模块（Agent Skills）
 
-在支持 `SKILL.md` 的 Agent 宿主（Codex / Claude Code / Kiro / Antigravity）中可直接引用本仓 `modules/<name>`，或独立克隆上方对应项目仓。
+通过 `npx skills` 一键安装单个模块，或在支持 `SKILL.md` 的宿主（Claude Code / Codex / Antigravity / Cursor）中引用本仓 `modules/<name>`：
+
+```bash
+npx skills add AlphaMao1/investment-ai-lab --skill reverse-valuation
+npx skills add AlphaMao1/investment-ai-lab --skill market-sizing
+npx skills add AlphaMao1/investment-ai-lab --skill position-thesis-monitor
+npx skills add AlphaMao1/investment-ai-lab --skill research-report
+```
+
+## 对比与常见问题
+
+| 维度 | 聊天窗式金融 AI 工具 | Investment AI Lab 体系 |
+| :--- | :--- | :--- |
+| **判断归属权** | AI 对话易静默改写研究底稿 | 人类掌握信念、反证条件与最终采纳权 |
+| **财务计算边界** | 模型在文本中口算表格数字 | Python 确定性代码（`Decimal`/标准库求解器）与全公式 Excel + QA 脚本校验 |
+| **证据可复核性** | 摘要缺少可追溯出处 | 绑定一手披露与公开学术图谱，缺口显式暴露 |
+
+### 常见问题（FAQ）
+
+- **本仓和独立仓库是什么关系？** `investment-ai-lab` 是金融作品集总索引与轻量模块主源；独立系统（`AlphaMao-technology-mapping`、`progressive-investment-research` 及即将公开的 `research-studio`）在各自独立仓维护；未开源生产系统以脱敏架构页呈现。
+- **没有付费金融终端能运行吗？** 可以，反向 DCF 求解器零第三方依赖，市场规模测算校验脚本完全本地运行。
 
 ---
 

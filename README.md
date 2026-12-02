@@ -50,7 +50,7 @@ Each system maintains its own canonical repository, dependencies, and test suite
 
 | Repository | Investment / Engineering Problem Solved | Key Anti-Hallucination & Engineering Guardrails | Stack |
 | :--- | :--- | :--- | :--- |
-| **[research-studio](https://github.com/AlphaMao1/research-studio)** | Eliminates embedded LLM chatboxes that overwrite theses, mix run-rate ARR with quarterly GAAP revenue, and hallucinate financial math | Git-native belief ledger (immutable `supersedes` chains + falsifiers); 38-digit `Decimal` multi-period engine with unit & `measure_kind` enforcement; stateless loopback MCP (11 tools) + Sandbox Model Diff & 1-click Atomic Undo; bundled offline sandbox (`NASDAQ: ANT` & `688008.SH`) | Full-Stack App<br>Python + React 19 + DuckDB |
+| **research-studio** *(Private · Releasing Soon)* | Eliminates embedded LLM chatboxes that overwrite theses, mix run-rate ARR with quarterly GAAP revenue, and hallucinate financial math | Git-native belief ledger (immutable `supersedes` chains + falsifiers); 38-digit `Decimal` multi-period engine with unit & `measure_kind` enforcement; stateless loopback MCP (11 tools) + Sandbox Model Diff & 1-click Atomic Undo; bundled offline sandbox (`NASDAQ: ANT` & `688008.SH`) | Full-Stack App<br>Python + React 19 + DuckDB |
 | **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping)** | Deep-tech research often stops at fragmented funding news instead of tracing academic lineage, national-lab spin-offs, and technical divergence | Single Canonical JSON driving dual-mode Graphviz Atlas + 16:9 slide swimlanes; orthogonal `relation_strength` × `evidence_confidence` axes (no `source_refs`, no node); OpenAlex + Wikidata P184 lookup | Standalone Skill<br>60★ · Python + Graphviz |
 | **[progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research)** | Prevents AI research reports from becoming disposable artifacts that lose thesis history and context across research rounds | Human-recoverable `Current Model`, `model-map`, `open-questions`, and `update-log`; single-source-of-truth P0/P1 signal & assumption registry | Standalone Skill<br>10★ · Dossier Protocol |
 
@@ -78,6 +78,8 @@ Lightweight, reusable modules maintained here as their **single canonical source
 
 #### Valuation & Sizing Exhibits (Public Market Data Only)
 
+Live interactive reverse DCF companion showcase: **[Palantir Reverse DCF Interactive Report](https://alphamao1.github.io/palantir-reverse-dcf-report/)** ([source repository](https://github.com/AlphaMao1/palantir-reverse-dcf-report)).
+
 <p>
   <img src="./showcase/exhibit_03_reverse_dcf.png" alt="Palantir Reverse DCF Showcase" width="100%">
 </p>
@@ -101,7 +103,27 @@ For compliance, institutional boundaries, or active-development status, source c
 
 ### Quick Install (`SKILL.md` Agent Hosts)
 
-Point any `SKILL.md`-compatible agent host (Codex / Claude Code / Kiro / Antigravity) to `modules/<name>` in this repository, or install the standalone repositories linked above directly.
+Install individual modules via `npx skills` or point any `SKILL.md`-compatible agent host (Claude Code / Codex / Antigravity / Cursor) to `modules/<name>`:
+
+```bash
+npx skills add AlphaMao1/investment-ai-lab --skill reverse-valuation
+npx skills add AlphaMao1/investment-ai-lab --skill market-sizing
+npx skills add AlphaMao1/investment-ai-lab --skill position-thesis-monitor
+npx skills add AlphaMao1/investment-ai-lab --skill research-report
+```
+
+## Comparison & FAQ
+
+| Dimension | Chat-First AI Financial Tools | Investment AI Lab Architecture |
+| :--- | :--- | :--- |
+| **Thesis Ownership** | LLM chat overwrites notes silently | Human analyst owns beliefs, falsifiers, and final promotion |
+| **Financial Arithmetic** | LLM estimates tables in text | Deterministic Python (`Decimal` / stdlib solvers) and formula-first Excel verified by QA scripts |
+| **Source Auditability** | Unanchored summaries | Primary disclosures, public academic graphs, and explicit data-gap flags |
+
+### FAQ
+
+- **How is this repository organized?** Independent full systems (`AlphaMao-technology-mapping`, `progressive-investment-research`, and upcoming `research-studio`) live in their own canonical repos; lightweight modules live under `modules/`; non-public production systems are documented under `architecture/`.
+- **Can I run the quantitative modules without paid financial terminals?** Yes — the reverse DCF solver uses zero-dependency Python stdlib, and the market-sizing workbook QA runs locally on public disclosures.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: position-thesis-monitor
-description: "将新闻、电话会、年报与日线行情和技术面变化送入统一的 Jev 监控流程，检查投资假设、解释证据冲突并按需复核。用于建立持仓监控、研究变化、检查风险或历史回放。"
+description: "Monitor live equity holdings by merging filings, transcripts, and daily price bars into a deterministic thesis-and-risk evidence workflow. 将新闻、电话会、年报与日线行情和技术面变化送入统一的 Jev 监控流程，检查投资假设、解释证据冲突并按需复核。用于建立持仓监控、研究变化、检查风险或历史回放。"
 ---
 
 # 持仓论点监控

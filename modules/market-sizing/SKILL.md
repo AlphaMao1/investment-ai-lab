@@ -1,6 +1,6 @@
 ---
 name: market-sizing
-description: "建立可调整的 Excel TAM/SAM/SOM 模型，用于完整市场规模测算。"
+description: "Build formula-first, auditable Excel TAM/SAM/SOM market sizing workbooks with explicit five-axis scope boundaries and QA checks. 建立可调整的 Excel TAM/SAM/SOM 模型，用于完整市场规模测算。"
 ---
 
 # Market Sizing

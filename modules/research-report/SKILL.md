@@ -1,6 +1,6 @@
 ---
 name: research-report
-description: 用于公司、行业与投资研究的完整报告、专题和更新。从实际对象和证据解释经营、技术、供需与竞争差异，形成读者能沿正文推得、复核和更新的判断。不用于一般技术学习、单项查询、代码研究或工程选型。
+description: "Author evidence-anchored company, sector, and investment research reports grounded in single traceable operating units and verifiable causal chains. 用于公司、行业与投资研究的完整报告、专题和更新。从实际对象和证据解释经营、技术、供需与竞争差异，形成读者能沿正文推得、复核和更新的判断。不用于一般技术学习、单项查询、代码研究或工程选型。"
 ---
 
 # 公司、行业与投资研究

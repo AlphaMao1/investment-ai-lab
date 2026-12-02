@@ -1,6 +1,6 @@
 ---
 name: reverse-valuation
-description: 基于公开披露执行上市公司的反向现金流估值，优先服务 A 股；解释现价对应的经营条件、等值组合及可行性，按需要拆解业务和资本投入。
+description: "Run disclosure-anchored reverse DCF valuation (Expectations Investing) to unpack market-implied growth, margin, and reinvestment paths. 基于公开披露执行上市公司的反向现金流估值，优先服务 A 股；解释现价对应的经营条件、等值组合及可行性，按需要拆解业务和资本投入。"
 ---
 
 # 反向现金流估值
