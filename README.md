@@ -6,35 +6,32 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A curated portfolio and methodology hub for fundamental investment research and deterministic AI agent engineering — uniting independent open-source systems, reproducible research modules, and sanitized architecture briefs for private production systems.
+**Open-source AI tools for fundamental investors — let AI handle the heavy lifting while you stay in control of the thesis, the assumptions, and the model.**
 
-**Core Design Guardrails**
-- **Human Cognitive Sovereignty**: Theses, assumptions, and falsifiers belong to the analyst; external AI agents propose changes through isolated rounds and sandbox diffs — never silent overwrites.
-- **Deterministic Computation Boundary**: Financial schedules, Excel formula chains, DCF root-finding, and unit/dimension validation execute in deterministic code (`Decimal` / Python / Excel formulas), never LLM arithmetic.
-- **Primary Source Anchoring**: Every node, parameter, and conclusion binds to primary disclosures with explicit timestamps; missing evidence surfaces as explicit gaps rather than model guesses.
+Most investment AI tools today optimize for quick stock summaries or technical trading signals. **Investment AI Lab** comes from a primary-market fundamental investing perspective: every tool here is built to help you trace real teams and industry structure, turn qualitative research into legible operating assumptions, and keep humans firmly in the driver's seat so complex research never runs away from you.
 
 ---
 
-### System Map
+### How the Pieces Fit Together
 
 ```mermaid
 flowchart LR
-    subgraph D["1. Sector & Deal Discovery"]
-      TM["technology-mapping<br/>Deep-Tech Lineage Atlas"]
+    subgraph D["1. Sector & Team Discovery"]
+      TM["technology-mapping<br/>Hard-Tech Lineage Maps"]
       PM["primary-market-sourcing<br/>Primary Mapping & Routing (Private)"]
     end
-    subgraph Q["2. Quantitative Sizing & Valuation"]
-      MS["market-sizing<br/>Formula-First Excel TAM/SAM/SOM"]
-      RV["reverse-valuation<br/>Expectations Investing Reverse DCF"]
+    subgraph Q["2. Sizing & Valuation"]
+      MS["market-sizing<br/>Editable TAM/SAM/SOM Excel"]
+      RV["reverse-valuation<br/>Expectations Reverse DCF"]
     end
-    subgraph R["3. Deep Research & Position Monitoring"]
-      RS["research-studio<br/>Local-First Workbench + MCP"]
-      PR["progressive-investment-research<br/>Cumulative Dossier Model"]
-      RR["research-report<br/>Evidence-Anchored Research Method"]
-      PTM["position-thesis-monitor<br/>Filings + Price Unified Evidence Flow"]
+    subgraph R["3. Deep Research & Monitoring"]
+      RS["research-studio<br/>Fundamental Research Workbench"]
+      PR["progressive-investment-research<br/>Rolling Research Dossier"]
+      RR["research-report<br/>Evidence-Backed Research Writing"]
+      PTM["position-thesis-monitor<br/>Holdings & Thesis Monitor"]
     end
-    subgraph O["4. Buy-Side Delivery Pipeline (Private)"]
-      BD["buyside-delivery-pipeline<br/>Single Source of Truth + OOXML/PPTX"]
+    subgraph O["4. Buy-Side Delivery (Private)"]
+      BD["buyside-delivery-pipeline<br/>Word / PPTX Delivery Pipeline"]
     end
 
     D --> R
@@ -44,20 +41,20 @@ flowchart LR
 
 ---
 
-### 1. Independent Open-Source Systems
+### 1. Flagship Open-Source Projects
 
-Each system maintains its own canonical repository, dependencies, and test suite; this hub indexes them in a single workflow view:
+Each project lives in its own repository with full docs, examples, and tests:
 
-| Repository | Investment / Engineering Problem Solved | Key Anti-Hallucination & Engineering Guardrails | Stack |
-| :--- | :--- | :--- | :--- |
-| **research-studio** *(Private · Releasing Soon)* | Eliminates embedded LLM chatboxes that overwrite theses, mix run-rate ARR with quarterly GAAP revenue, and hallucinate financial math | Git-native belief ledger (immutable `supersedes` chains + falsifiers); 38-digit `Decimal` multi-period engine with unit & `measure_kind` enforcement; stateless loopback MCP (11 tools) + Sandbox Model Diff & 1-click Atomic Undo; bundled offline sandbox (`NASDAQ: ANT` & `688008.SH`) | Full-Stack App<br>Python + React 19 + DuckDB |
-| **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping)** | Deep-tech research often stops at fragmented funding news instead of tracing academic lineage, national-lab spin-offs, and technical divergence | Single Canonical JSON driving dual-mode Graphviz Atlas + 16:9 slide swimlanes; orthogonal `relation_strength` × `evidence_confidence` axes (no `source_refs`, no node); OpenAlex + Wikidata P184 lookup | Standalone Skill<br>60★ · Python + Graphviz |
-| **[progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research)** | Prevents AI research reports from becoming disposable artifacts that lose thesis history and context across research rounds | Human-recoverable `Current Model`, `model-map`, `open-questions`, and `update-log`; single-source-of-truth P0/P1 signal & assumption registry | Standalone Skill<br>10★ · Dossier Protocol |
+| Project | What Problem It Solves | Try It / Explore |
+| :--- | :--- | :--- |
+| **[research-studio](https://github.com/AlphaMao1/research-studio)** | Keeps your evolving investment thesis and operating assumptions in sync. AI drafts evidence updates and sandboxed model changes; you review every driver and keep full control. | **[Live Sandbox Demo →](https://research-studio-856206696998.us-central1.run.app)**<br>Full-Stack App (Python + React) |
+| **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping)** | In frontier hard-tech, what a team built in the past shapes the technical route they choose. Traces labs, papers, and spin-offs into a clear lineage map & 16:9 slide. | **[Robot Atlas Live Map →](https://alphamao1.github.io/robot-atlas/)**<br>Standalone Skill (60★) |
+| **[progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research)** | Earlier Skill-only workflow for keeping rolling company research dossiers instead of one-shot AI reports *(lightly maintained; full workbench now lives in `research-studio`)*. | **[Dossier Repo →](https://github.com/AlphaMao1/progressive-investment-research)**<br>Standalone Skill (10★) |
 
-#### Flagship Workbench & Tech Lineage Exhibits
+#### Live Exhibits
 
 <p>
-  <img src="./showcase/exhibit_01_research_studio.png" alt="Research Studio Live Workbench" width="100%">
+  <a href="https://github.com/AlphaMao1/research-studio"><img src="./showcase/exhibit_01_research_studio.png" alt="Research Studio Fundamental Research Workbench" width="100%"></a>
 </p>
 <p>
   <a href="https://github.com/AlphaMao1/AlphaMao-technology-mapping"><img src="./showcase/exhibit_02_tech_mapping.png" alt="Magnetic Confinement Fusion Technology Map" width="100%"></a>
@@ -65,20 +62,20 @@ Each system maintains its own canonical repository, dependencies, and test suite
 
 ---
 
-### 2. Open-Source Research Modules (`modules/`)
+### 2. Ready-to-Use Research Skills (`modules/`)
 
-Lightweight, reusable modules maintained here as their **single canonical source** (compatible with standard `SKILL.md` agent hosts):
+Lightweight standalone `SKILL.md` workflows maintained right here:
 
-| Module | Investment Problem Solved | Deterministic / Anti-Hallucination Mechanism | Path |
-| :--- | :--- | :--- | :--- |
-| **Reverse Valuation** | Traditional DCF often degenerates into curve-fitting a target price; analysts first need to unpack what operating path today's stock price implies | Built on Mauboussin & Rappaport's *Expectations Investing*; zero-dependency Python stdlib solver for market-implied forecast periods, root-finding, and equivalent growth/margin combinations | [`modules/reverse-valuation/`](./modules/reverse-valuation/)<br>[Live PLTR Case](https://alphamao1.github.io/palantir-reverse-dcf-report/) |
-| **Market Sizing** | Sizing models frequently hide hardcoded assumptions behind false-precision Monte Carlo outputs | Locks five-axis market boundaries before modeling; Sheet 1 enforces a formula-driven Executive Overview verified by `workbook_qa.py`; cross-checks expose scope gaps rather than forcing agreement | [`modules/market-sizing/`](./modules/market-sizing/) |
-| **Position Thesis Monitor** | Live holding monitoring easily drowns original buy theses and stop-loss criteria in daily news and price noise | Merges filings/transcripts and daily market bars into one unified evidence stream; deterministic code manages chunking, watermarks, and extreme-risk triggers with two-stage scope-before-direction checks | [`modules/position-thesis-monitor/`](./modules/position-thesis-monitor/) |
-| **Research Report** | AI research prose often stacks macro clichés and skips intermediate causal steps so readers cannot audit conclusions | Anchors causal chains and comparisons on a single traceable operating unit; includes an original public-market semiconductor & personal-agent supply-chain case study (10 mechanism figures) | [`modules/research-report/`](./modules/research-report/) |
+| Module | What Problem It Solves | Explore |
+| :--- | :--- | :--- |
+| **Reverse Valuation** | Traditional DCFs easily turn into tweaking assumptions to justify a target price. Instead, unpack what growth and margin path today's stock price already implies. | [`modules/reverse-valuation/`](./modules/reverse-valuation/)<br>[Live Palantir Case →](https://alphamao1.github.io/palantir-reverse-dcf-report/) |
+| **Market Sizing** | Stop hiding hardcoded guesses inside messy spreadsheets. Locks clear market boundaries first and builds a clean, formula-driven Excel TAM/SAM/SOM model you can actually adjust. | [`modules/market-sizing/`](./modules/market-sizing/) |
+| **Position Thesis Monitor** | Keeps track of live holdings by checking new filings, news, and price moves against your *original* buy thesis and stop-loss criteria — so daily noise doesn't make you forget why you bought. | [`modules/position-thesis-monitor/`](./modules/position-thesis-monitor/) |
+| **Research Report** | Helps turn raw evidence into deep company and sector reports where every causal step can be traced and checked by the reader — no generic AI filler. | [`modules/research-report/`](./modules/research-report/) |
 
 #### Valuation & Sizing Exhibits (Public Market Data Only)
 
-Live interactive reverse DCF companion showcase: **[Palantir Reverse DCF Interactive Report](https://alphamao1.github.io/palantir-reverse-dcf-report/)** ([source repository](https://github.com/AlphaMao1/palantir-reverse-dcf-report)).
+Interactive companion case: **[Palantir Reverse DCF Report](https://alphamao1.github.io/palantir-reverse-dcf-report/)** ([source](https://github.com/AlphaMao1/palantir-reverse-dcf-report)).
 
 <p>
   <a href="https://alphamao1.github.io/palantir-reverse-dcf-report/"><img src="./showcase/exhibit_03_reverse_dcf.png" alt="Palantir Reverse DCF Showcase" width="100%"></a>
@@ -89,21 +86,23 @@ Live interactive reverse DCF companion showcase: **[Palantir Reverse DCF Interac
 
 ---
 
-### 3. Private & In-Development System Architecture (`architecture/`)
+### 3. Private & In-Development Systems (`architecture/`)
 
-For compliance, institutional boundaries, or active-development status, source code for the systems below remains private; each brief documents the system architecture, guardrails, and sanitized/synthetic exhibits:
+For institutional and compliance boundaries, source code for these internal tools stays private; each brief documents the architecture and sanitized exhibits:
 
-| System | Status | Core Engineering Summary | Architecture Brief |
+| System | Status | What It Does | Brief |
 | :--- | :--- | :--- | :--- |
-| **Buy-Side Single Source of Truth & Native Delivery Pipeline** | `Private · Production` | Canonical `project-facts.current.json` control plane with `base_facts_hash` write guards; pre-draft primary-source fact gate; native OOXML Track Changes preserving human edits & footnotes; 16:9 editable PPTX & COM render QA | [`buyside-delivery-pipeline.md`](./architecture/buyside-delivery-pipeline.md) |
-| **Primary-Market Multi-Source Mapping & Sourcing Engine** | `Private · Active Dev` | `<600`-line Python engine over declarative YAML recipes (`WindowWatermark` + `raw_sha256` hashing + strict login-gate compliance); ≤3-degree anti-placeholder routing; single-table 19-column XLSX/CSV/JSON/MD delivery | [`primary-market-sourcing.md`](./architecture/primary-market-sourcing.md) |
-| **30-Day Multi-Source Marginal Change Radar** | `In Development` | Platform-agnostic 30-day incremental scanner and thesis-relevant marginal-change clusterer for listed equities and public-market sectors | [`marginal-change-radar.md`](./architecture/marginal-change-radar.md) |
+| **Buy-Side Delivery Pipeline** | `Private · Production` | Keeps investment memos (Word with Track Changes) and committee decks (editable 16:9 PPTX) synced to one verified fact base without overwriting human edits. | [`buyside-delivery-pipeline.md`](./architecture/buyside-delivery-pipeline.md) |
+| **Primary-Market Sourcing Engine** | `Private · Active Dev` | Maps domestic private-market companies across public sources and surfaces reachable company, investor, or warm-intro paths in one clean table. | [`primary-market-sourcing.md`](./architecture/primary-market-sourcing.md) |
+| **30-Day Marginal Change Radar** | `In Development` | Scans multi-source updates over rolling 30-day windows and surfaces thesis-relevant marginal changes for tracked equities and sectors. | [`marginal-change-radar.md`](./architecture/marginal-change-radar.md) |
 
 ---
 
-### Quick Install (`SKILL.md` Agent Hosts)
+## For AI Agents & Developers
 
-Install individual modules via `npx skills` or point any `SKILL.md`-compatible agent host (Claude Code / Codex / Antigravity / Cursor) to `modules/<name>`:
+### Quick Install (`SKILL.md` Modules)
+
+Install any lightweight module from this repository into Claude Code, Codex, Cursor, or Kiro:
 
 ```bash
 npx skills add AlphaMao1/investment-ai-lab --skill reverse-valuation
@@ -112,21 +111,19 @@ npx skills add AlphaMao1/investment-ai-lab --skill position-thesis-monitor
 npx skills add AlphaMao1/investment-ai-lab --skill research-report
 ```
 
-## Comparison & FAQ
+### Shared Engineering Guardrails
 
-| Dimension | Chat-First AI Financial Tools | Investment AI Lab Architecture |
-| :--- | :--- | :--- |
-| **Thesis Ownership** | LLM chat overwrites notes silently | Human analyst owns beliefs, falsifiers, and final promotion |
-| **Financial Arithmetic** | LLM estimates tables in text | Deterministic Python (`Decimal` / stdlib solvers) and formula-first Excel verified by QA scripts |
-| **Source Auditability** | Unanchored summaries | Primary disclosures, public academic graphs, and explicit data-gap flags |
+- **Human Review Before Mutation**: Agents propose changes in isolated sandboxes or review rounds; humans inspect diffs and retain final promotion rights.
+- **Code Does the Math**: Multi-period financial schedules (`Decimal`), Excel formula chains (`workbook_qa.py`), and reverse DCF root-finding run in Python/Excel formulas rather than LLM prose arithmetic.
+- **Primary Source Anchoring**: Every node, metric, and claim links back to primary disclosures or public academic records; missing data stays explicitly flagged as a gap.
 
 ### FAQ
 
-- **How is this repository organized?** Independent full systems (`AlphaMao-technology-mapping`, `progressive-investment-research`, and upcoming `research-studio`) live in their own canonical repos; lightweight modules live under `modules/`; non-public production systems are documented under `architecture/`.
-- **Can I run the quantitative modules without paid financial terminals?** Yes — the reverse DCF solver uses zero-dependency Python stdlib, and the market-sizing workbook QA runs locally on public disclosures.
+- **How is this repository organized?** Independent full systems ([`research-studio`](https://github.com/AlphaMao1/research-studio), [`AlphaMao-technology-mapping`](https://github.com/AlphaMao1/AlphaMao-technology-mapping), [`progressive-investment-research`](https://github.com/AlphaMao1/progressive-investment-research)) live in their own repositories; reusable skills live in `modules/`; non-public production systems are summarized under `architecture/`.
+- **Do the quantitative modules need paid financial terminals?** No — the reverse DCF solver uses zero-dependency Python stdlib, and the market-sizing workbook validator runs locally on public disclosures.
 
 ---
 
-*All public cases, tables, and visual exhibits in this repository rely exclusively on public market disclosures, public academic databases, or clearly labeled synthetic examples. Nothing herein constitutes investment advice.*
+*All public cases, tables, and exhibits rely exclusively on public market disclosures, public academic databases, or clearly labeled synthetic examples. Nothing herein constitutes investment advice.*
 
-*More open-source systems & agent workflows at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [AlphaMao_Skills](https://github.com/AlphaMao1/AlphaMao_Skills) · [MIT License](LICENSE).*
+*More open-source tools at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [AlphaMao_Skills](https://github.com/AlphaMao1/AlphaMao_Skills) · [MIT License](LICENSE).*

@@ -6,35 +6,32 @@
 
 [English](README.md) | **简体中文**
 
-面向基本面投资研究与金融 Agent 工程的作品集与方法论中枢。聚合独立开源系统、可复算轻量研究模块，以及未开源生产系统的脱敏架构说明。
+**面向基本面投资者的开源 AI 工具集——把脏活累活交给 AI，把研究逻辑、经营假设与模型控制权留给自己。**
 
-**核心设计原则（Design Guardrails）**
-- **人类认知主权**：判断、假设与反证条件归人类所有；AI 通过隔离回合与沙盘 Diff 提出可审计建议，绝不静默覆盖底稿。
-- **确定性计算边界**：凡涉及财务运算、公式链、折现求解与单位量纲，全部由确定性代码（38 位 `Decimal` / Python / Excel 公式）执行，模型不口算数字。
-- **一手证据锚定**：所有节点、参数与结论必须绑定公开一手出处与时点；缺失数据显式暴露为缺口，不靠模型常识补齐。
+市面上大多数金融 AI 工具偏向技术面指标、量化信号或一次性资讯摘要。**Investment AI Lab** 从一级市场基本面研究的真实习惯出发：每一件工具都在解决同一件事——帮你看清真实团队与技术脉络、把定性研究转化为看得懂且能调整的经营假设，并把人机边界守清楚，不让研究在 AI 手里失控。
 
 ---
 
-### 系统版图
+### 系统全景
 
 ```mermaid
 flowchart LR
-    subgraph D["1. 赛道与项目发现"]
+    subgraph D["1. 赛道与团队发现"]
       TM["technology-mapping<br/>硬科技源流图谱"]
-      PM["primary-market-sourcing<br/>一级 Mapping & 路由 (Private)"]
+      PM["primary-market-sourcing<br/>一级 Mapping & 触达 (Private)"]
     end
-    subgraph Q["2. 定量测算与估值"]
-      MS["market-sizing<br/>Excel 公式链 TAM/SAM/SOM"]
+    subgraph Q["2. 测算与估值"]
+      MS["market-sizing<br/>可调 Excel 市场规模模型"]
       RV["reverse-valuation<br/>预期投资反向 DCF"]
     end
     subgraph R["3. 深度研究与持仓跟踪"]
-      RS["research-studio<br/>本地优先投研工作台 + MCP"]
-      PR["progressive-investment-research<br/>可累积认知模型 Dossier"]
-      RR["research-report<br/>证据链深度研报工作法"]
-      PTM["position-thesis-monitor<br/>持仓论点与行情统一证据流"]
+      RS["research-studio<br/>基本面投研工作台"]
+      PR["progressive-investment-research<br/>渐进式研究档案库"]
+      RR["research-report<br/>证据链深度研报"]
+      PTM["position-thesis-monitor<br/>持仓逻辑跟踪"]
     end
     subgraph O["4. 买方交付闭环 (Private)"]
-      BD["buyside-delivery-pipeline<br/>单一事实源 + OOXML/PPTX"]
+      BD["buyside-delivery-pipeline<br/>Word / PPTX 交付流水线"]
     end
 
     D --> R
@@ -44,66 +41,68 @@ flowchart LR
 
 ---
 
-### 一、独立开源系统（Independent Repositories）
+### 一、独立开源核心项目
 
-以下项目各自拥有独立代码仓、依赖与测试套件，本仓仅作统一架构索引与样张展示：
+以下项目各自拥有独立仓库、完整样例与测试：
 
-| 项目 | 解决的投研 / 工程痛点 | 核心防幻觉与工程机制 | 形态 |
-| :--- | :--- | :--- | :--- |
-| **research-studio** *（暂留私有 · 即将开源）* | 解决“AI 聊天框侵入底稿、静默篡改判断、混用 ARR 与季度 GAAP 收入及口算出错”的核心痛点 | 纯文本 Git 信念台账（不可变 `supersedes` 演变链 + 反证条件）；38 位 `Decimal` 多期经营模型与量纲校验；Loopback 无状态 MCP（11 工具）+ 沙盘 Model Diff 与一键原子撤销；含 Anthropic IPO (`NASDAQ: ANT`) 与澜起 (`688008.SH`) 离线沙盒 | 全栈应用<br>Python + React 19 + DuckDB |
-| **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.zh-CN.md)** | 硬科技赛道研究常停留在零散融资新闻，难以厘清学术师承、大科学装置溢出与商业化派系 | 唯一 Canonical JSON 驱动 Graphviz 全景图 + 16:9 麦肯锡泳道图双模态渲染；`relation_strength` 与 `evidence_confidence` 双轴正交隔离，无 `source_refs` 禁止入图；接入 OpenAlex + Wikidata P184 | 独立开源 Skill<br>60★ · Python + Graphviz |
-| **[progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research/blob/main/README.zh-CN.md)** | AI 生成的研报多为一次性消耗品，多轮研究后判断漂移、上下文丢失 | 维护人类可直接恢复的 `Current Model`、`model-map`、`open-questions` 与 `update-log`；关键信号与假设单一事实源注册表，禁止多口径复制 | 独立开源 Skill<br>10★ · Dossier 协议 |
+| 项目 | 解决什么问题 | 立即查看 / 体验 |
+| :--- | :--- | :--- |
+| **[research-studio](https://github.com/AlphaMao1/research-studio/blob/main/README.zh-CN.md)** | 把持续演进的研究观点和经营假设模型打通同步。AI 在沙箱里提议改动并附带证据，由你逐条审阅决定，项目永远不会失控。 | **[在线沙箱体验 →](https://research-studio-856206696998.us-central1.run.app)**<br>全栈应用（Python + React） |
+| **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.zh-CN.md)** | 看未来科技核心是看团队：过去做过什么，决定了他们怎么选技术路线。把论文、实验室与创业公司串成全景图谱与 16:9 汇报页。 | **[Robot Atlas 在线图谱 →](https://alphamao1.github.io/robot-atlas/)**<br>独立 Skill（60★） |
+| **[progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research/blob/main/README.zh-CN.md)** | 早期纯 Skill 版的渐进式公司研究档案库，用于解决 AI 一次性研报不留存的问题 *（低频维护中；完整工作台已演进至 `research-studio`）*。 | **[查看仓库 →](https://github.com/AlphaMao1/progressive-investment-research/blob/main/README.zh-CN.md)**<br>独立 Skill（10★） |
 
-#### 旗舰工作台与图谱实景
+#### 实景展示
 
 <p>
-  <img src="./showcase/exhibit_01_research_studio.png" alt="Research Studio Live Workbench" width="100%">
+  <a href="https://github.com/AlphaMao1/research-studio/blob/main/README.zh-CN.md"><img src="./showcase/exhibit_01_research_studio.png" alt="Research Studio 基本面投研工作台" width="100%"></a>
 </p>
 <p>
-  <a href="https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.zh-CN.md"><img src="./showcase/exhibit_02_tech_mapping.png" alt="Magnetic Confinement Fusion Technology Map" width="100%"></a>
+  <a href="https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.zh-CN.md"><img src="./showcase/exhibit_02_tech_mapping.png" alt="磁约束核聚变技术源流图谱" width="100%"></a>
 </p>
 
 ---
 
-### 二、轻量开源投研模块（`modules/`）
+### 二、可直接安装的轻量研究模块（`modules/`）
 
-以下模块在本仓维护**唯一代码主源**（支持标准 `SKILL.md` Agent 宿主直接加载）：
+以下 `SKILL.md` 模块在本仓库持续维护：
 
-| 模块 | 解决的投研痛点 | 防幻觉 / 确定性机制 | 目录 |
-| :--- | :--- | :--- | :--- |
-| **Reverse Valuation** | 传统 DCF 易沦为调参凑目标价；需先看懂当前市值隐含了怎样的经营条件 | 基于 Mauboussin & Rappaport《预期投资》；纯 Python 标准库实现条件化预测期、连续求根与增长等值组合；价格与现金流口径强制对齐 | [`modules/reverse-valuation/`](./modules/reverse-valuation/)<br>[Palantir 在线案例](https://alphamao1.github.io/palantir-reverse-dcf-report/) |
-| **Market Sizing** | 市场测算常见硬编码拍脑袋数字与伪精确 Monte Carlo | 五维市场边界锁定后才建模型；Excel 首页强制「核心结论」且全公式承载，`workbook_qa.py` 校验断链与常数；交叉验证用于暴露口径差异而非强行调平 | [`modules/market-sizing/`](./modules/market-sizing/) |
-| **Position Thesis Monitor** | 二级持仓跟踪易在公告与行情噪音中忘掉原始买入理由与止损条件 | 将定期报告/新闻与日线行情纳入统一证据流；程序负责采集、水位、分块与极端风险计算，两阶段先判范围再判方向，绝不把跳过编成结论 | [`modules/position-thesis-monitor/`](./modules/position-thesis-monitor/) |
-| **Research Report** | AI 研报常堆砌宏观套话、跳步推导，读者无法沿正文复算 | 强制围绕单一可追踪经营对象建立因果与比较；要求每个关键跳转给出取证条件与可复算量级；附公开半导体与 Agent 供应链原创案例（10 张机制图） | [`modules/research-report/`](./modules/research-report/) |
+| 模块 | 解决什么问题 | 目录与案例 |
+| :--- | :--- | :--- |
+| **Reverse Valuation** | 传统 DCF 容易沦为“先有目标价再倒凑假设”；不如反过来先看懂当前股价已经隐含了怎样的增长与利润率路径。 | [`modules/reverse-valuation/`](./modules/reverse-valuation/)<br>[Palantir 在线交互报告 →](https://alphamao1.github.io/palantir-reverse-dcf-report/) |
+| **Market Sizing** | 告别拍脑袋写死数字的伪精密测算。先锁清市场边界，再生成首页即结论、公式联动可调的 Excel TAM/SAM/SOM 模型。 | [`modules/market-sizing/`](./modules/market-sizing/) |
+| **Position Thesis Monitor** | 跟踪二级持仓时，对照你**最初的买入逻辑与证伪条件**去筛新公告与行情变动，不被日常波动带偏节奏。 | [`modules/position-thesis-monitor/`](./modules/position-thesis-monitor/) |
+| **Research Report** | 围绕真实经营对象和一手证据写公司与行业深研，让读者能顺着正文自己推演、复核与更新，不堆砌 AI 空话。 | [`modules/research-report/`](./modules/research-report/) |
 
-#### 定量估值与测算样张（全部基于公开市场数据）
+#### 估值与测算样例（全部基于公开市场数据）
 
-配套在线反向估值交互案例：**[Palantir 反向 DCF 在线交互报告](https://alphamao1.github.io/palantir-reverse-dcf-report/)**（[源码仓库](https://github.com/AlphaMao1/palantir-reverse-dcf-report)）。
+配套在线案例：**[Palantir 反向 DCF 交互报告](https://alphamao1.github.io/palantir-reverse-dcf-report/)**（[源码](https://github.com/AlphaMao1/palantir-reverse-dcf-report)）。
 
 <p>
-  <a href="https://alphamao1.github.io/palantir-reverse-dcf-report/"><img src="./showcase/exhibit_03_reverse_dcf.png" alt="Palantir Reverse DCF Showcase" width="100%"></a>
+  <a href="https://alphamao1.github.io/palantir-reverse-dcf-report/"><img src="./showcase/exhibit_03_reverse_dcf.png" alt="Palantir 反向 DCF 案例" width="100%"></a>
 </p>
 <p>
-  <a href="./modules/market-sizing/"><img src="./showcase/exhibit_04_market_sizing.png" alt="Market Sizing Formula-First Overview" width="100%"></a>
+  <a href="./modules/market-sizing/"><img src="./showcase/exhibit_04_market_sizing.png" alt="市场规模测算 Excel 模型概览" width="100%"></a>
 </p>
 
 ---
 
 ### 三、未开源系统与在研架构（`architecture/`）
 
-出于数据合规、机构交付边界或持续迭代考虑，以下系统暂不公开源码，仅以 **1 页纸架构说明 + 脱敏/合成样张** 展示核心工程设计：
+出于合规与机构交付边界，以下内部工具暂不公开源码，仅提供一页纸架构说明与脱敏样张：
 
-| 系统 | 状态 | 核心机制摘要 | 架构页 |
+| 系统 | 状态 | 解决什么问题 | 架构说明 |
 | :--- | :--- | :--- | :--- |
-| **买方单一事实源与原生交付流水线** | `Private · Production` | `project-facts.current.json` 单一事实控制面 + `base_facts_hash` 写保护；写前一手源快检 Gate；原生 OOXML Track Changes（100% 保留人工修改与脚注）；16:9 原生可编辑 PPTX 与真机渲染 QA | [`buyside-delivery-pipeline.zh-CN.md`](./architecture/buyside-delivery-pipeline.zh-CN.md) |
-| **一级市场多源行业 Mapping 与 Sourcing 引擎** | `Private · Active Dev` | `<600` 行声明式 YAML 采集引擎（`WindowWatermark` 水位 + `raw_sha256` 哈希存证 + 严守站点门禁）；本地 VCF 与公开投融资图谱三度以内防占位路由；19 列单表一键导出 | [`primary-market-sourcing.zh-CN.md`](./architecture/primary-market-sourcing.zh-CN.md) |
-| **公开市场 30 日多源边际变化雷达** | `In Development` | 面向公开上市公司与赛道的跨信源 30 日增量扫描、证据去重与边际变化聚类底座 | [`marginal-change-radar.zh-CN.md`](./architecture/marginal-change-radar.zh-CN.md) |
+| **买方交付流水线** | `Private · Production` | 让 Word 投决报告（保留修订痕迹与人工批注）和 16:9 原生可编辑 PPTX 共享同一套核验事实，修改不漂移。 | [`buyside-delivery-pipeline.zh-CN.md`](./architecture/buyside-delivery-pipeline.zh-CN.md) |
+| **一级市场 Mapping & Sourcing 引擎** | `Private · Active Dev` | 跨公开源梳理国内赛道企业差异，结合融资线索追查可实际联系的公司、投资人或转介绍路径。 | [`primary-market-sourcing.zh-CN.md`](./architecture/primary-market-sourcing.zh-CN.md) |
+| **30 日多源边际变化雷达** | `In Development` | 滚动扫描过去 30 天跨信源动态，把真正影响持仓判断的边际变化聚出来。 | [`marginal-change-radar.zh-CN.md`](./architecture/marginal-change-radar.zh-CN.md) |
 
 ---
 
-### 快速安装轻量模块（Agent Skills）
+## For AI Agents & Developers
 
-通过 `npx skills` 一键安装单个模块，或在支持 `SKILL.md` 的宿主（Claude Code / Codex / Antigravity / Cursor）中引用本仓 `modules/<name>`：
+### 快速安装轻量模块（`SKILL.md`）
+
+支持 Claude Code、Codex、Cursor、Kiro 等宿主：
 
 ```bash
 npx skills add AlphaMao1/investment-ai-lab --skill reverse-valuation
@@ -112,21 +111,19 @@ npx skills add AlphaMao1/investment-ai-lab --skill position-thesis-monitor
 npx skills add AlphaMao1/investment-ai-lab --skill research-report
 ```
 
-## 对比与常见问题
+### 共通工程边界
 
-| 维度 | 聊天窗式金融 AI 工具 | Investment AI Lab 体系 |
-| :--- | :--- | :--- |
-| **判断归属权** | AI 对话易静默改写研究底稿 | 人类掌握信念、反证条件与最终采纳权 |
-| **财务计算边界** | 模型在文本中口算表格数字 | Python 确定性代码（`Decimal`/标准库求解器）与全公式 Excel + QA 脚本校验 |
-| **证据可复核性** | 摘要缺少可追溯出处 | 绑定一手披露与公开学术图谱，缺口显式暴露 |
+- **先审阅再落盘**：AI 在沙箱或独立回合里提议改动，由人类核对差异后决定是否采纳，绝不静默覆盖底稿。
+- **确定性代码做计算**：多期财务排期（`Decimal`）、Excel 公式链（`workbook_qa.py`）与反向 DCF 求解全部由代码与公式完成，模型不口算数字。
+- **一手出处锚定**：每个节点、参数与结论均绑定公开披露或学术记录，缺失数据显式标为缺口，不靠脑补填平。
 
 ### 常见问题（FAQ）
 
-- **本仓和独立仓库是什么关系？** `investment-ai-lab` 是金融作品集总索引与轻量模块主源；独立系统（`AlphaMao-technology-mapping`、`progressive-investment-research` 及即将公开的 `research-studio`）在各自独立仓维护；未开源生产系统以脱敏架构页呈现。
-- **没有付费金融终端能运行吗？** 可以，反向 DCF 求解器零第三方依赖，市场规模测算校验脚本完全本地运行。
+- **仓库之间是什么关系？** 完整独立系统（[`research-studio`](https://github.com/AlphaMao1/research-studio/blob/main/README.zh-CN.md)、[`AlphaMao-technology-mapping`](https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.zh-CN.md)、[`progressive-investment-research`](https://github.com/AlphaMao1/progressive-investment-research/blob/main/README.zh-CN.md)）在各自独立仓维护；轻量模块在 `modules/`；未开源内部系统见 `architecture/`。
+- **没有付费金融终端能跑吗？** 可以，反向 DCF 求解器零第三方依赖，市场规模测算校验脚本完全本地运行。
 
 ---
 
-*本仓库所有公开案例、数据表与视觉样张均基于公开市场披露、公开学术数据库或标注为合成的虚拟样例，不构成任何投资建议。*
+*本仓库所有公开案例、数据表与样张均基于公开市场披露、公开学术数据库或明确标注的合成样例，不构成任何投资建议。*
 
-*更多开源系统与 Agent 工作流见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [AlphaMao_Skills](https://github.com/AlphaMao1/AlphaMao_Skills/blob/main/README.zh-CN.md) · [MIT License](LICENSE)。*
+*更多开源项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [AlphaMao_Skills](https://github.com/AlphaMao1/AlphaMao_Skills/blob/main/README.zh-CN.md) · [MIT License](LICENSE)。*
