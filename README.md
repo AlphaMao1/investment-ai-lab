@@ -24,11 +24,12 @@ flowchart LR
       MS["market-sizing<br/>Editable TAM/SAM/SOM Excel"]
       RV["reverse-valuation<br/>Expectations Reverse DCF"]
     end
-    subgraph R["3. Deep Research & Monitoring"]
+    subgraph R["3. Deep Research & Market Training"]
       RS["research-studio<br/>Fundamental Research Workbench"]
       PR["progressive-investment-research<br/>Rolling Research Dossier"]
       RR["research-report<br/>Evidence-Backed Research Writing"]
       PTM["position-thesis-monitor<br/>Holdings & Thesis Monitor"]
+      PAA["price-action-arena<br/>Price Action Candlestick Arena"]
     end
     subgraph O["4. Buy-Side Delivery (Private)"]
       BD["buyside-delivery-pipeline<br/>Word / PPTX Delivery Pipeline"]
@@ -41,14 +42,15 @@ flowchart LR
 
 ---
 
-### 1. Flagship Open-Source Projects
+### 1. Flagship Projects & Playable Releases
 
-Each project lives in its own repository with full docs, examples, and tests:
+Each project lives in its own repository with its own docs and release cycle:
 
 | Project | What Problem It Solves | Try It / Explore |
 | :--- | :--- | :--- |
 | **[research-studio](https://github.com/AlphaMao1/research-studio)** | Keeps your evolving investment thesis and operating assumptions in sync. AI drafts evidence updates and sandboxed model changes; you review every driver and keep full control. | **[Live Sandbox Demo →](https://research-studio-856206696998.us-central1.run.app)**<br>Full-Stack App (Python + React) |
 | **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping)** | In frontier hard-tech, what a team built in the past shapes the technical route they choose. Traces labs, papers, and spin-offs into a clear lineage map & 16:9 slide. | **[Robot Atlas Live Map →](https://alphamao1.github.io/robot-atlas/)**<br>Standalone Skill (60★) |
+| **[price-action-arena](https://github.com/AlphaMao1/price-action-arena)** | Textbook chart screenshots teach hindsight, not execution. Practice reading real CN (T+1) & US/ETF (T+0) daily bars blind — draw key levels, size in 10% steps, duel a zero-leakage AI, and inspect 4-frame post-match coaching. | **[Play Live →](https://alphamao1.github.io/price-action-arena/)**<br>Playable Release (Web & Offline HTML) |
 | **[progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research)** | Earlier Skill-only workflow for keeping rolling company research dossiers instead of one-shot AI reports *(lightly maintained; full workbench now lives in `research-studio`)*. | **[Dossier Repo →](https://github.com/AlphaMao1/progressive-investment-research)**<br>Standalone Skill (10★) |
 
 #### Live Exhibits
@@ -58,6 +60,9 @@ Each project lives in its own repository with full docs, examples, and tests:
 </p>
 <p>
   <a href="https://github.com/AlphaMao1/AlphaMao-technology-mapping"><img src="./showcase/exhibit_02_tech_mapping.png" alt="Magnetic Confinement Fusion Technology Map" width="100%"></a>
+</p>
+<p>
+  <a href="https://github.com/AlphaMao1/price-action-arena"><img src="./showcase/exhibit_07_price_action_arena.png" alt="Price Action Arena Interactive Candlestick Simulator" width="100%"></a>
 </p>
 
 ---
@@ -119,7 +124,7 @@ npx skills add AlphaMao1/investment-ai-lab --skill research-report
 
 ### FAQ
 
-- **How is this repository organized?** Independent full systems ([`research-studio`](https://github.com/AlphaMao1/research-studio), [`AlphaMao-technology-mapping`](https://github.com/AlphaMao1/AlphaMao-technology-mapping), [`progressive-investment-research`](https://github.com/AlphaMao1/progressive-investment-research)) live in their own repositories; reusable skills live in `modules/`; non-public production systems are summarized under `architecture/`.
+- **How is this repository organized?** Independent full systems ([`research-studio`](https://github.com/AlphaMao1/research-studio), [`AlphaMao-technology-mapping`](https://github.com/AlphaMao1/AlphaMao-technology-mapping), [`price-action-arena`](https://github.com/AlphaMao1/price-action-arena), [`progressive-investment-research`](https://github.com/AlphaMao1/progressive-investment-research)) live in their own repositories; reusable skills live in `modules/`; non-public production systems are summarized under `architecture/`.
 - **Do the quantitative modules need paid financial terminals?** No — the reverse DCF solver uses zero-dependency Python stdlib, and the market-sizing workbook validator runs locally on public disclosures.
 
 ---
