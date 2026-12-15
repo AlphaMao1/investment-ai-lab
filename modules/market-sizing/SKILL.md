@@ -113,7 +113,7 @@ ReportGenerator().generate(data, output_dir="./output", formats=["xlsx", "md"])
 6. `TAM_SAM_SOM`：年度 TAM/SAM/SOM 明细，必须是单年口径，不是 5 年合计。
 7. `Checks`：公式层级、source、logic、单位和构成合计检查。
 
-### 6. 交付 Markdown 备忘
+### 6. 交付 Markdown 备忘（及可选 16:9 汇报级图表）
 
 Markdown 必须回答：
 
@@ -125,6 +125,12 @@ Markdown 必须回答：
 - TAM/SAM/SOM 是如何从公式得出的。
 - side check 是否支持这个量级。
 - 哪些变量最能改变结论，以及 Excel 中对应哪个输入单元。
+
+如用于投委会 PPT 或视频演示，可从同一份序列化模型 JSON 运行可选的 Style A 汇报图导出脚本（与 `technology-mapping` 的 `render_techmap_slide.py` 保持统一视觉语言）：
+
+```powershell
+python -X utf8 scripts/render_exhibit.py model_data.json --png output/exhibit_16x9.png --svg output/exhibit_16x9.svg
+```
 
 ## 质量门
 

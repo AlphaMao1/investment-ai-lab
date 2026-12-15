@@ -45,6 +45,7 @@ npx skills add AlphaMao1/investment-ai-lab --skill market-sizing
 - **内置脚本**：
   - `scripts/report_generator.py` — 生成全公式多 Sheet Excel 工作簿与配套 Markdown 备忘录
   - `scripts/workbook_qa.py` — 校验公式链完整性、拦截断链与硬编码常数覆盖
+  - `scripts/render_exhibit.py` — （可选）基于同一份模型 JSON 渲染 16:9 Style A 汇报级展示图（PNG + SVG）
   - `scripts/test_market_sizing_contract.py` — 契约测试（`python -B -m unittest scripts/test_market_sizing_contract.py`）
 - **参考资料**：`references/methodology.md`、`references/data_sources.md`、`references/fermi_patterns.md`、`references/industry_templates.md`
 

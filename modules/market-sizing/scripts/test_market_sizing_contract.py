@@ -150,6 +150,40 @@ class MarketSizingContractTests(unittest.TestCase):
                     {"TAM_SAM_SOM!B4": 100.0},
                 )
 
+    def test_render_exhibit_outputs_png_and_svg(self) -> None:
+        try:
+            from scripts.render_exhibit import render_exhibit
+        except ImportError:
+            self.skipTest("matplotlib is optional and not installed")
+
+        payload = {
+            "market_name": "Test Market",
+            "geography": "China",
+            "base_year": 2026,
+            "forecast_years": 3,
+            "tam": 100.0,
+            "sam": 60.0,
+            "som": 6.0,
+            "unit": "亿元",
+            "cagr": 0.20,
+            "market_segments": [
+                {"name": "Segment A", "base_value": 60.0, "growth_rate": 0.20},
+                {"name": "Segment B", "base_value": 40.0, "growth_rate": 0.20},
+            ],
+            "sensitivity": [
+                {"label": "Bear", "tam": 80.0, "sam": 45.0, "som": 4.0},
+                {"label": "Base", "tam": 100.0, "sam": 60.0, "som": 6.0},
+                {"label": "Bull", "tam": 125.0, "sam": 75.0, "som": 9.0},
+            ],
+            "source_cards": [{"source_id": "S1"}],
+        }
+        with tempfile.TemporaryDirectory() as temp_dir:
+            out_png = Path(temp_dir) / "exhibit.png"
+            out_svg = Path(temp_dir) / "exhibit.svg"
+            render_exhibit(payload, out_png, out_svg)
+            self.assertTrue(out_png.exists() and out_png.stat().st_size > 1000)
+            self.assertTrue(out_svg.exists() and out_svg.stat().st_size > 1000)
+
 
 if __name__ == "__main__":
     unittest.main()

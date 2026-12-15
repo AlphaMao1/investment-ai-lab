@@ -45,6 +45,7 @@ Example prompt:
 - **Scripts**:
   - `scripts/report_generator.py` — generates the formula-first multi-sheet `.xlsx` workbook and matching Markdown memo
   - `scripts/workbook_qa.py` — verifies live formula chains, catches broken references and hardcoded overrides
+  - `scripts/render_exhibit.py` — (optional) renders a 16:9 Style A presentation exhibit (PNG + SVG) from the same model JSON
   - `scripts/test_market_sizing_contract.py` — automated contract tests (`python -B -m unittest scripts/test_market_sizing_contract.py`)
 - **References**: `references/methodology.md`, `references/data_sources.md`, `references/fermi_patterns.md`, `references/industry_templates.md`
 
