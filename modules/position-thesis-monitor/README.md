@@ -1,34 +1,36 @@
-# Position Thesis Monitor
+# Position Thesis Monitor · 持仓论点监控
 
-**English** | [简体中文](README.zh-CN.md)
+**简体中文** | [English](README.en.md)
 
-**Keep live holdings anchored to why you actually bought them — continuously check incoming filings, calls, news, and daily price action against your original buy thesis and risk triggers.**
+**把新闻、电话会、财报和日线行情持续放回你的原始持有理由里检验，识别新证据、价格压力与尚待解释的分歧。**
 
-## Why This Exists
+## 为什么做这个 Skill
 
-Once you hold a company for months, daily price moves and headlines easily blur your original thesis. It becomes hard to tell whether a 10% drop is market noise or a real crack in your assumptions — and easy to rationalize away warning signs you promised yourself you would respect.
+持仓时间一长，每天的涨跌波动和满屏资讯很容易冲淡你最初的买入逻辑：要么基本面出现裂痕却在自我安慰，要么被不相关的短期噪音吓得草率决策。
 
-**Position Thesis Monitor** separates routine daily screening from deep research. You can start with a ticker and a few sources, refine your hypotheses over time, or test the full workflow offline using historical simulation mode.
+本工具把“日常筛选”与“深入研究”拆开——既可作为 Agent Skill 加载，也提供可独立运行的 Python 命令行工具。你可以先只给出标的与信源、再逐步补充假设，也可以先用模拟模式回放历史事件。
 
-## How It Works
+## 它怎样工作
 
-| Layer | Responsibility |
+| 环节 | 负责什么 |
 | :--- | :--- |
-| **Local Python Runner** | Archives sources & publish timestamps; computes returns, drawdowns, moving averages, and volume metrics; enforces explicit risk triggers; persists evidence, tasks, and alert state in SQLite. |
-| **Jev Classifier** | Evaluates whether incoming documents fall in scope and how they support or challenge your thesis; classifies market moves relative to your hypotheses with structured outputs. |
-| **Host Agent / Human Review** | Picks up escalated divergences or high-signal items, checks primary disclosures, and writes evidence-backed conclusions and next watchpoints. |
+| **本地程序** | 保存资料来源与公开时间；计算收益、回撤、均线、量能等指标；执行明确的风险条件；维护证据、任务与提醒状态。 |
+| **Jev 分类器** | 判断资料适用范围、证据性质和方向；判断行情变化类型及其与投资假设的关系，返回结构化结果与置信度。 |
+| **宿主 Agent / 人工复核** | 对值得深挖的分歧核对一手原文，解释资料与行情背离的原因，产出带证据的研究结论与下一步观察点。 |
 
-Documents and market bars enter in parallel and converge by thesis and timestamp: routine noise is logged quietly, relevant evidence enters review, meaningful divergences become structured research tasks, and explicit price-risk rules raise alerts immediately.
+资料和行情并列输入，按投资假设与公开时间汇合：普通变化静默归档，有关证据进入复核，重要分歧生成研究任务，明确的风险阈值直接触发提醒。
 
-## Quick Install & 5-Minute Simulation
+> **当前实现范围**：程序、Jev 调用、证据归并、研究任务与提醒状态均有完整代码；深入研究由运行 Skill 的宿主 Agent 按 [研究闭环](references/review.md) 领取并回填。定时调度、真实行情接入与通知渠道需按需自行配置。
 
-Install into Claude Code, Codex, Cursor, or Kiro:
+## 快速安装与五分钟模拟试跑
+
+在支持 `SKILL.md` 的 Agent（Claude Code / Codex / Cursor / Kiro）中直接安装：
 
 ```bash
 npx skills add AlphaMao1/investment-ai-lab --skill position-thesis-monitor
 ```
 
-Or run the standalone Python 3.11+ stdlib CLI directly (keep `<workspace>` **outside** any Git repository; set `TYPESAFE_API_KEY` in your environment or `<workspace>/.secrets/typesafe.env`):
+也可以直接运行独立命令行（需要 Python 3.11+ 标准库，把持久工作区 `<workspace>` 放在 Git 仓库之外，并通过环境变量或 `<workspace>/.secrets/typesafe.env` 提供 `TYPESAFE_API_KEY`）：
 
 ```bash
 python scripts/ptm.py --workspace <workspace> plan examples/plan.json
@@ -41,13 +43,13 @@ python scripts/ptm.py --workspace <workspace> day DEMO --date 2026-01-02
 
 ## For AI Agents & Developers
 
-- **CLI Commands**: `plan`, `capture`, `ingest`, `run`, `cycle`, `status`, `day`, `claim`, `complete`, `defer`, `resume` (see [`references/runtime.md`](references/runtime.md), [`references/intake.md`](references/intake.md), [`references/unified-evidence.md`](references/unified-evidence.md), [`references/replay.md`](references/replay.md), and [`SKILL.md`](SKILL.md)).
-- **Scope & Safety Boundaries**: Jev confidence measures classification certainty, not investment win rate; alerts and research tasks never execute automated trades; `simulation` mode stays cleanly isolated from live workspaces; missing price history surfaces as explicit gaps rather than fabricated bars.
-- **Unit Tests** (uses mocked responses, no API key required):
+- **常用命令**：`plan` / `capture` / `ingest` / `run` / `cycle` / `status` / `day` / `claim` / `complete` / `defer` / `resume`（详见 [执行与状态](references/runtime.md)、[建档与监控计划](references/intake.md)、[统一证据流](references/unified-evidence.md)、[回放与验收](references/replay.md) 与 [`SKILL.md`](SKILL.md)）。
+- **重要边界**：Jev 置信度表示分类把握而非投资胜率；只产出提醒与研究任务、绝不自动下单；`simulation` 与真实工作区严格隔离；历史行情不足时显式保留缺口，绝不编造价格序列。
+- **单元测试**（使用模拟响应，无需 API Key）：
   ```bash
   python -B -m unittest discover -s tests
   ```
 
 ---
 
-*Part of [investment-ai-lab](../../README.md) · [MIT License](./LICENSE).*
+*隶属 [investment-ai-lab](../../) · [MIT License](./LICENSE)。*

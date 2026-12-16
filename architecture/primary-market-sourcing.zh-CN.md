@@ -36,4 +36,4 @@ flowchart LR
 
 ---
 
-[← 返回 Investment AI Lab](../README.zh-CN.md)
+[← 返回 Investment AI Lab](../README.md)

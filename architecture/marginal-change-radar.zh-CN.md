@@ -18,4 +18,4 @@
 
 *本页面为在研项目架构预留位，待功能验收后补充实跑架构图与公开标的样张。*
 
-[← 返回 Investment AI Lab](../README.zh-CN.md)
+[← 返回 Investment AI Lab](../README.md)

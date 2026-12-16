@@ -1,54 +1,54 @@
-# Market Sizing
+# Market Sizing（市场规模测算）
 
-**English** | [简体中文](README.zh-CN.md)
+**简体中文** | [English](README.en.md)
 
-**Build an adjustable, formula-driven Excel TAM/SAM/SOM market sizing model where every assumption is traceable — no hardcoded guesses, no false precision.**
+**建立一份公式联动、假设可追溯、随时可调参数的 Excel TAM/SAM/SOM 市场规模模型——拒绝拍脑袋写死数字，拒绝伪精确。**
 
 <p>
-  <img src="../../showcase/exhibit_04_market_sizing.png" alt="Market Sizing Formula-First Excel Overview" width="100%">
+  <img src="../../showcase/exhibit_04_market_sizing.png" alt="Market Sizing Excel 核心结论页示例" width="100%">
 </p>
 
-## Why This Exists
+## 为什么做这个 Skill
 
-Estimating a market size (TAM/SAM/SOM) isn't conceptually hard — it's structured Fermi decomposition. The real friction is everything around it:
+做投资估 TAM、做产品看市场空间、做战略看增长天花板，市场规模估算的核心逻辑并不复杂——就是费米（Fermi）层层拆解。真正让人头疼的是三件事：
 
-1. Data is scattered across filings, white papers, and public databases.
-2. Once you build version 1, tweaking one assumption breaks formulas or leaves stale hardcoded numbers behind.
-3. In a review meeting, someone asks *"where did that 20% penetration rate come from?"* and you have to reconstruct the trail from scratch.
+1. 数据散落在财报、白皮书、统计局和行业报告里，手动整理耗时耗力；
+2. 算完第一版想改个渗透率或客单价假设，公式容易断链、到处留着写死的常数；
+3. 汇报时别人追问一句「这个 20% 怎么来的」，你得把整个推演从头捋一遍。
 
-**Market Sizing** doesn't pretend to calculate a magically exact number — markets are inherently uncertain. Instead, it turns sizing into a clean, transparent, adjustable **Excel workbook + decision memo** that anyone can stress-test and audit.
+**Market Sizing** 的目标不是制造“算得很精准”的幻觉——市场规模本来就是量级判断。它解决的是**完整度与可复盘性**：先锁死市场边界，再交付一套全公式驱动的 Excel 模型和配套说明文档，改任何参数全表联动刷新。
 
-## What You Get
+## 你会得到什么
 
-- **Locked five-axis market boundaries before any math** — product scope, geography, buyer segment, time period, and unit so incompatible definitions never mix into one number.
-- **Formula-first Excel workbook (`核心结论` on Sheet 1)** — Sheet 1 gives an executive overview of annual TAM/SAM/SOM and market breakdown powered 100% by live Excel formulas; change any input and the whole workbook refreshes.
-- **Source cards & assumption ledger** — every number links back to a source card and every rate/share/penetration assumption records its reasoning (no bare `5%` guesses).
-- **Primary model + side check + deterministic scenarios** — supports Bottom-up, Top-down, Substitution, Value-chain, and Value-based architectures, using cross-checks to surface scope gaps and deterministic Bear/Base/Bull sensitivity tables instead of black-box Monte Carlo.
+- **先锁清五维市场边界，再动笔算账**——先明确产品范围、地理口径、买单主体、时间周期与计量单位，不把两套不同口径混进一个数。
+- **首页即「核心结论」的全公式 Excel**——打开 Sheet 1 一眼看清逐年 TAM/SAM/SOM 与子市场构成，所有关键数值全部由 Excel 公式承载，改参数实时重算。
+- **每条数据有出处、每个假设有逻辑**——自动沉淀 `source card` 与 `assumption ledger`，拒绝出现没有上下文的“裸比例”（例如凭空拍一个 `5%` 渗透率）。
+- **主模型 + 交叉验证 + 确定性情景测试**——支持自下而上、自上而下、替代法、价值链法与价值基础法；用交叉验证暴露口径差异，用清晰的悲观/基准/乐观情景和敏感性分析替代黑盒蒙特卡洛。
 
-## Quick Install
+## 快速安装
 
-Install into Claude Code, Codex, Cursor, or Kiro:
+安装到 Claude Code、Codex、Cursor 或 Kiro：
 
 ```bash
 npx skills add AlphaMao1/investment-ai-lab --skill market-sizing
 ```
 
-Example prompt:
+使用示例：
 
-> *"Build a 2025–2030 TAM/SAM/SOM Excel model for China's commercial pet cat food market using bottom-up (cat population × annual spend) plus a top-down cross-check, with full source cards and sensitivity scenarios."*
+> *“帮我建立中国商业猫粮市场 2025–2030 年的 TAM/SAM/SOM Excel 模型，采用养猫数量 × 年消费自下而上测算，并用宠物市场总盘做自上而下交叉验证，给出完整数据出处和敏感性情景。”*
 
 ---
 
 ## For AI Agents & Developers
 
-- **Full Protocol**: [`SKILL.md`](./SKILL.md)
-- **Scripts**:
-  - `scripts/report_generator.py` — generates the formula-first multi-sheet `.xlsx` workbook and matching Markdown memo
-  - `scripts/workbook_qa.py` — verifies live formula chains, catches broken references and hardcoded overrides
-  - `scripts/render_exhibit.py` — (optional) renders a 16:9 Style A presentation exhibit (PNG + SVG) from the same model JSON
-  - `scripts/test_market_sizing_contract.py` — automated contract tests (`python -B -m unittest scripts/test_market_sizing_contract.py`)
-- **References**: `references/methodology.md`, `references/data_sources.md`, `references/fermi_patterns.md`, `references/industry_templates.md`
+- **完整执行协议**：[`SKILL.md`](./SKILL.md)
+- **内置脚本**：
+  - `scripts/report_generator.py` — 生成全公式多 Sheet Excel 工作簿与配套 Markdown 备忘录
+  - `scripts/workbook_qa.py` — 校验公式链完整性、拦截断链与硬编码常数覆盖
+  - `scripts/render_exhibit.py` — （可选）基于同一份模型 JSON 渲染 16:9 Style A 汇报级展示图（PNG + SVG）
+  - `scripts/test_market_sizing_contract.py` — 契约测试（`python -B -m unittest scripts/test_market_sizing_contract.py`）
+- **参考资料**：`references/methodology.md`、`references/data_sources.md`、`references/fermi_patterns.md`、`references/industry_templates.md`
 
 ---
 
-*Part of [investment-ai-lab](../../README.md) · [MIT License](./LICENSE).*
+*隶属 [investment-ai-lab](../../) · [MIT License](./LICENSE)。*

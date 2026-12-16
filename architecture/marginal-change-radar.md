@@ -12,10 +12,10 @@ A platform-agnostic **30-day multi-source marginal-change scanner** for listed e
 
 - **Declarative Multi-Source Ingestion**: Unified YAML recipes over public disclosures, wire releases, and transcript feeds with explicit time windows and raw-source hashing.
 - **Marginal-Change Clustering (Not Generic News Summaries)**: Deduplicates consensus repetition and clusters only incremental evidence that shifts operating assumptions or valuation drivers.
-- **Pluggable Downstream Feeds**: Emits structured JSON / Markdown delta packets consumable by [`research-studio`](https://github.com/AlphaMao1/research-studio) isolated exploration rounds or [`position-thesis-monitor`](../modules/position-thesis-monitor/).
+- **Pluggable Downstream Feeds**: Emits structured JSON / Markdown delta packets consumable by [`research-studio`](https://github.com/AlphaMao1/research-studio/blob/main/README.en.md) isolated exploration rounds or [`position-thesis-monitor`](../modules/position-thesis-monitor/README.en.md).
 
 ---
 
 *This page reserves the architecture slot for an active-development module; benchmark results and public-market exhibits will follow upon completion.*
 
-[← Back to Investment AI Lab](../README.md)
+[← Back to Investment AI Lab](../README.en.md)

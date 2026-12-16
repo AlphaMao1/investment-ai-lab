@@ -1,46 +1,46 @@
-# Reverse Valuation (Expectations Investing)
+# Reverse Valuation（预期投资 · 反向估值）
 
-**English** | [简体中文](README.zh-CN.md)
+**简体中文** | [English](README.en.md)
 
-**Stop tweaking DCF assumptions to justify a target price — start from today's stock price and unpack the exact revenue growth, margin, and forecast horizon the market is already pricing in.**
+**告别“先有目标价、再倒凑假设”的传统 DCF——直接从当前股价反推，看清市场现在到底已经给这家公司定价了怎样的增长、利润率与高增长年限。**
 
-> **[Explore a Live Case Study: Palantir (PLTR) Reverse DCF Report →](https://alphamao1.github.io/palantir-reverse-dcf-report/)** ([source repo](https://github.com/AlphaMao1/palantir-reverse-dcf-report))
+> **[在线交互案例：Palantir (PLTR) 反向 DCF 报告 →](https://alphamao1.github.io/palantir-reverse-dcf-report/)**（[源码仓库](https://github.com/AlphaMao1/palantir-reverse-dcf-report)）
 
 <p>
-  <a href="https://alphamao1.github.io/palantir-reverse-dcf-report/"><img src="../../showcase/exhibit_03_reverse_dcf.png" alt="Palantir Reverse DCF Interactive Report" width="100%"></a>
+  <a href="https://alphamao1.github.io/palantir-reverse-dcf-report/"><img src="../../showcase/exhibit_03_reverse_dcf.png" alt="Palantir 反向 DCF 交互案例" width="100%"></a>
 </p>
 
-## Why This Exists
+## 为什么做这个 Skill
 
-Traditional DCF models often turn into confirmation bias: you already have a price target in mind, so you nudge growth or terminal multiples until the spreadsheet agrees.
+传统 DCF 很容易沦为“调参游戏”——心里早就想要一个目标价，于是微调增长率和永续倍数直到表里算出想要的数字。
 
-Built on Michael Mauboussin & Alfred Rappaport's *Expectations Investing*, **Reverse Valuation** flips the question: **what operating path must this company actually deliver to justify today's share price?** Once you see the implied growth and margin combinations clearly, judging whether expectations are too high or too low becomes a grounded fundamental question instead of a spreadsheet guessing game.
+基于 Mauboussin 与 Rappaport 的《预期投资（Expectations Investing）》，**Reverse Valuation** 把问题倒过来问：**按今天的股价，这家公司未来必须兑现怎样的经营路径，才能撑住现在的市值？** 一旦把股价隐含的增长与利润率组合摆在台面上，你就能用基本面常识去判断“市场预期是太乐观还是太悲观”。
 
-## What You Get
+## 你会得到什么
 
-- **Market-implied operating paths** — solves for the implied forecast period, revenue growth, operating margin, and reinvestment rate baked into today's price.
-- **Equivalent growth × margin trade-off tables** — shows multiple operating paths that justify the same valuation so you can judge which ones are realistic.
-- **Code does the math** — zero-dependency Python solver handles all root-finding and discounting cleanly from primary financial disclosures.
+- **当前股价隐含的经营路径**——直接反推市场已经计价的预测期长度、营收增速、营业利润率与再投资需求。
+- **增长 × 利润率等值组合矩阵**——列出多组支撑当前估值的经营组合，方便对比公司真实商业模式是否达得到。
+- **确定性代码求解**——纯 Python 标准库完成折现与连续求根，避免大模型口算估值数字。
 
-## Quick Install
+## 快速安装
 
-Install into Claude Code, Codex, Cursor, or Kiro:
+安装到 Claude Code、Codex、Cursor 或 Kiro：
 
 ```bash
 npx skills add AlphaMao1/investment-ai-lab --skill reverse-valuation
 ```
 
-Example prompt:
+使用示例：
 
-> *"Run a reverse DCF on [Ticker] using its latest 10-K/10-Q and current share price — show what 5-year and 10-year revenue growth and operating margin combinations today's price implies."*
+> *“基于最新年报/季报和当前股价，帮我对 [目标公司] 做一次反向 DCF 测算，列出当前市值分别隐含了怎样的 5 年/10 年营收增速和营业利润率组合。”*
 
 ---
 
 ## For AI Agents & Developers
 
-- **Full Protocol**: [`SKILL.md`](./SKILL.md)
-- **Zero-Dependency Solver**: [`scripts/reverse_valuation.py`](./scripts/reverse_valuation.py) (Python 3.10+ stdlib only; aligns price and cash-flow basis before solving).
+- **完整执行协议**：[`SKILL.md`](./SKILL.md)
+- **零依赖求解脚本**：[`scripts/reverse_valuation.py`](./scripts/reverse_valuation.py)（仅用 Python 3.10+ 标准库，强制先对齐股价与现金流口径再求解）。
 
 ---
 
-*Part of [investment-ai-lab](../../README.md) · [MIT License](../../LICENSE).*
+*隶属 [investment-ai-lab](../../) · [MIT License](../../LICENSE)。*

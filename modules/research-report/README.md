@@ -1,40 +1,40 @@
-# Research Report
+# Research Report（深度公司与行业研究）
 
-**English** | [简体中文](README.zh-CN.md)
+**简体中文** | [English](README.en.md)
 
-**Write company, sector, and investment research reports grounded in real operating units and primary evidence — so readers can follow your reasoning, check the math, and update the conclusion as new facts arrive.**
+**从真实经营对象和一手证据出发撰写公司、行业与投资研究报告——让读者顺着正文自己推演、复核并随新事实更新判断，拒绝空洞的 AI 套话。**
 
-## Why This Exists
+## 为什么做这个 Skill
 
-Most AI-generated investment reports look polished on the surface and collapse the moment you ask *"why?"*. They pile up macro clichés, skip intermediate causal links, and drop conclusions that readers have no way to verify or stress-test.
+大多数 AI 写的行研报告乍看工整，细追一句“为什么”就散架：堆砌宏观套话、跳过中间因果步骤、直接抛出无法复核的结论，读者既没法验证，也没法在下个季度顺着新数据接着改。
 
-**Research Report** flips the workflow around a single discipline: anchor your analysis on a **concrete, traceable operating unit** — one customer order, one machine, one unit of cost, or one clinical/engineering milestone — and walk forward step by step so every comparison, number, and judgment can be reproduced right from the text.
+**Research Report** 的核心纪律只有一条：**围绕同一个可追踪的实际经营对象展开研究**（例如一笔客户订单、一台设备、一项核心成本或一次交付节点），从关键结果往回追清楚每一步因果，让比较、数量与结论全部落在读者能沿着正文复现的链条上。
 
-## What You Get
+## 你会得到什么
 
-- **Causal chains readers can actually check** — for every load-bearing step, explains *what happened first*, *who acts next*, and *under what condition the outcome changes*, marking missing facts as explicit verification questions instead of hand-waving.
-- **Apples-to-apples comparisons** — locks a shared task or boundary before comparing competing companies or routes, tracing differences down to specific equipment, unit economics, or risk shifts.
-- **Built-in public case studies** — includes cross-industry reference examples (including semiconductor & AI supply-chain mechanism analyses) showing the exact bar for evidence and structure.
+- **可复核的因果推导，不跳步**——对每个决定主判断的跳转，讲清“前面发生了什么、接下来谁做什么、在什么条件下才出现后果”；现有证据只能走到一半时，明确写成下一步取证问题，不靠脑补填平。
+- **真正同口径的横向与纵向比较**——先锁死共同任务或比较边界，再追到具体哪台设备、哪笔钱或哪项风险随之改变。
+- **附真实公开跨行业案例参照**——内置半导体与供应链机制拆解等参考样例，直接对齐证据密度与行文标准。
 
-## Quick Install
+## 快速安装
 
-Install into Claude Code, Codex, Cursor, or Kiro:
+安装到 Claude Code、Codex、Cursor 或 Kiro：
 
 ```bash
 npx skills add AlphaMao1/investment-ai-lab --skill research-report
 ```
 
-Example prompt:
+使用示例：
 
-> *"Write a deep-dive sector report on [company / industry] anchored on the core unit economics and supply-chain bottleneck. Keep every key causal jump backed by primary evidence and flag any unverified gaps explicitly."*
+> *“帮我写一份 [目标公司/赛道] 的深度行业研究，从核心单品/产线的单位经济与供需瓶颈切入，每一步关键推导都绑定一手公开证据，查不到的缺口单独标出。”*
 
 ---
 
 ## For AI Agents & Developers
 
-- **Scope**: Full company/sector investment reports, focused thematic memos, and evidence-driven updates. *Not intended for general tech tutorials, single-fact lookups, or software engineering RFCs.*
-- **Full Protocol & References**: See [`SKILL.md`](./SKILL.md) and `references/` (`quality-standard.md`, `full-report.md`, `evidence-and-calculation.md`, `language.md`, `delivery-and-review.md`, `examples.md`).
+- **适用边界**：用于公司、行业与投资研究的完整报告、专题与增量更新；**不用于**一般技术学习、单项查询、代码研究或工程选型。
+- **完整协议与参考卡片**：详见 [`SKILL.md`](./SKILL.md) 及 `references/`（`quality-standard.md`、`full-report.md`、`evidence-and-calculation.md`、`language.md`、`delivery-and-review.md`、`examples.md`）。
 
 ---
 
-*Part of [investment-ai-lab](../../README.md) · [MIT License](../../LICENSE).*
+*隶属 [investment-ai-lab](../../) · [MIT License](../../LICENSE)。*
