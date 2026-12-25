@@ -23,6 +23,7 @@ flowchart LR
     subgraph Q["2. 测算与估值"]
       MS["market-sizing<br/>可调 Excel 市场规模模型"]
       RV["reverse-valuation<br/>预期投资反向 DCF"]
+      CA["company-anatomia<br/>交互商业解剖与估值沙盘"]
     end
     subgraph R["3. 深度研究与实战训练"]
       RS["research-studio<br/>基本面投研工作台"]
@@ -49,6 +50,7 @@ flowchart LR
 | 项目 | 解决什么问题 | 立即查看 / 体验 |
 | :--- | :--- | :--- |
 | **[research-studio](https://github.com/AlphaMao1/research-studio)** | 把持续演进的研究观点和经营假设模型打通同步。AI 在沙箱里提议改动并附带证据，由你逐条审阅决定，项目永远不会失控。 | **[在线沙箱体验 →](https://research-studio-856206696998.us-central1.run.app)**<br>全栈应用（Python + React） |
+| **[company-anatomia](https://github.com/AlphaMao1/company-anatomia)** | 空间纵轴看六层（市场→链条→同业→财务→运转→单点），时间横轴左锁真账右拧物理阀门推演未来五年。把分散财报收成能缩放、能验算的立体地图，内置 SpaceX、蜜雪冰城、阿里巴巴三套跨行业标杆与便携 Agent Skill。 | **[在线交互沙盘 →](https://alphamao1.github.io/company-anatomia/)**<br>开源引擎（Apache-2.0） |
 | **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping)** | 看未来科技核心是看团队：过去做过什么，决定了他们怎么选技术路线。把论文、实验室与创业公司串成全景图谱与 16:9 汇报页。 | **[Robot Atlas 在线图谱 →](https://alphamao1.github.io/robot-atlas/)**<br>独立 Skill（60★） |
 | **[price-action-arena](https://github.com/AlphaMao1/price-action-arena)** | 教材静态复盘图看的是事后答案，练不出盘中执行力。在 208 局真实 A 股（T+1）与美股/ETF（T+0）历史裸 K 上盲测画线、10% 逐拍调仓、与防偷看 AI 对战并完成 4 帧动态画线复盘。 | **[在线开玩 →](https://alphamao1.github.io/price-action-arena/?lang=zh)**<br>可玩发布（网页版 & 离线单文件） |
 | **[progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research)** | 早期纯 Skill 版的渐进式公司研究档案库，用于解决 AI 一次性研报不留存的问题 *（低频维护中；完整工作台已演进至 `research-studio`）*。 | **[查看仓库 →](https://github.com/AlphaMao1/progressive-investment-research)**<br>独立 Skill（10★） |
@@ -57,6 +59,9 @@ flowchart LR
 
 <p>
   <a href="https://github.com/AlphaMao1/research-studio"><img src="./showcase/exhibit_01_research_studio.png" alt="Research Studio 基本面投研工作台" width="100%"></a>
+</p>
+<p>
+  <a href="https://alphamao1.github.io/company-anatomia/"><img src="./showcase/exhibit_08_company_anatomia.png" alt="Company Anatomia 跨行业商业解剖与估值沙盘（SpaceX × 蜜雪冰城 × 阿里巴巴）" width="100%"></a>
 </p>
 <p>
   <a href="https://github.com/AlphaMao1/AlphaMao-technology-mapping"><img src="./showcase/exhibit_02_tech_mapping.png" alt="磁约束核聚变技术源流图谱" width="100%"></a>
@@ -124,7 +129,7 @@ npx skills add AlphaMao1/investment-ai-lab --skill research-report
 
 ### 常见问题（FAQ）
 
-- **仓库之间是什么关系？** 完整独立系统（[`research-studio`](https://github.com/AlphaMao1/research-studio)、[`AlphaMao-technology-mapping`](https://github.com/AlphaMao1/AlphaMao-technology-mapping)、[`price-action-arena`](https://github.com/AlphaMao1/price-action-arena)、[`progressive-investment-research`](https://github.com/AlphaMao1/progressive-investment-research)）在各自独立仓维护；轻量模块在 `modules/`；未开源内部系统见 `architecture/`。
+- **仓库之间是什么关系？** 完整独立系统（[`research-studio`](https://github.com/AlphaMao1/research-studio)、[`company-anatomia`](https://github.com/AlphaMao1/company-anatomia)、[`AlphaMao-technology-mapping`](https://github.com/AlphaMao1/AlphaMao-technology-mapping)、[`price-action-arena`](https://github.com/AlphaMao1/price-action-arena)、[`progressive-investment-research`](https://github.com/AlphaMao1/progressive-investment-research)）在各自独立仓维护；轻量模块在 `modules/`；未开源内部系统见 `architecture/`。
 - **没有付费金融终端能跑吗？** 可以，反向 DCF 求解器零第三方依赖，市场规模测算校验脚本完全本地运行。
 
 ---

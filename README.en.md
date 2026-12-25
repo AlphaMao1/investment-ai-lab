@@ -23,6 +23,7 @@ flowchart LR
     subgraph Q["2. Sizing & Valuation"]
       MS["market-sizing<br/>Editable TAM/SAM/SOM Excel"]
       RV["reverse-valuation<br/>Expectations Reverse DCF"]
+      CA["company-anatomia<br/>6+1 Spatial Anatomy & DCF Engine"]
     end
     subgraph R["3. Deep Research & Market Training"]
       RS["research-studio<br/>Fundamental Research Workbench"]
@@ -49,6 +50,7 @@ Each project lives in its own repository with its own docs and release cycle:
 | Project | What Problem It Solves | Try It / Explore |
 | :--- | :--- | :--- |
 | **[research-studio](https://github.com/AlphaMao1/research-studio/blob/main/README.en.md)** | Keeps your evolving investment thesis and operating assumptions in sync. AI drafts evidence updates and sandboxed model changes; you review every driver and keep full control. | **[Live Sandbox Demo →](https://research-studio-856206696998.us-central1.run.app)**<br>Full-Stack App (Python + React) |
+| **[company-anatomia](https://github.com/AlphaMao1/company-anatomia/blob/main/README.en.md)** | Six spatial layers (market → chain → peers → ledger → scaling → unit cutaway) crossed with time (locked audited history on the left, live leaf-driver valves on the right). Turns scattered filings into a zoomable, auditable map with SpaceX, Mixue & Alibaba benchmarks and a portable Agent Skill. | **[Live Workbench →](https://alphamao1.github.io/company-anatomia/?lang=en)**<br>Open-Source Engine (Apache-2.0) |
 | **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.en.md)** | In frontier hard-tech, what a team built in the past shapes the technical route they choose. Traces labs, papers, and spin-offs into a clear lineage map & 16:9 slide. | **[Robot Atlas Live Map →](https://alphamao1.github.io/robot-atlas/)**<br>Standalone Skill (60★) |
 | **[price-action-arena](https://github.com/AlphaMao1/price-action-arena/blob/main/README.en.md)** | Textbook chart screenshots teach hindsight, not execution. Practice reading real CN (T+1) & US/ETF (T+0) daily bars blind — draw key levels, size in 10% steps, duel a zero-leakage AI, and inspect 4-frame post-match coaching. | **[Play Live →](https://alphamao1.github.io/price-action-arena/)**<br>Playable Release (Web & Offline HTML) |
 | **[progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research/blob/main/README.en.md)** | Earlier Skill-only workflow for keeping rolling company research dossiers instead of one-shot AI reports *(lightly maintained; full workbench now lives in `research-studio`)*. | **[Dossier Repo →](https://github.com/AlphaMao1/progressive-investment-research/blob/main/README.en.md)**<br>Standalone Skill (10★) |
@@ -57,6 +59,9 @@ Each project lives in its own repository with its own docs and release cycle:
 
 <p>
   <a href="https://github.com/AlphaMao1/research-studio/blob/main/README.en.md"><img src="./showcase/exhibit_01_research_studio.png" alt="Research Studio Fundamental Research Workbench" width="100%"></a>
+</p>
+<p>
+  <a href="https://alphamao1.github.io/company-anatomia/?lang=en"><img src="./showcase/exhibit_08_company_anatomia.png" alt="Company Anatomia Interactive Business Anatomy Engine (SpaceX × Mixue × Alibaba)" width="100%"></a>
 </p>
 <p>
   <a href="https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.en.md"><img src="./showcase/exhibit_02_tech_mapping.png" alt="Magnetic Confinement Fusion Technology Map" width="100%"></a>
@@ -124,7 +129,7 @@ npx skills add AlphaMao1/investment-ai-lab --skill research-report
 
 ### FAQ
 
-- **How is this repository organized?** Independent full systems ([`research-studio`](https://github.com/AlphaMao1/research-studio/blob/main/README.en.md), [`AlphaMao-technology-mapping`](https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.en.md), [`price-action-arena`](https://github.com/AlphaMao1/price-action-arena/blob/main/README.en.md), [`progressive-investment-research`](https://github.com/AlphaMao1/progressive-investment-research/blob/main/README.en.md)) live in their own repositories; reusable skills live in `modules/`; non-public production systems are summarized under `architecture/`.
+- **How is this repository organized?** Independent full systems ([`research-studio`](https://github.com/AlphaMao1/research-studio/blob/main/README.en.md), [`company-anatomia`](https://github.com/AlphaMao1/company-anatomia/blob/main/README.en.md), [`AlphaMao-technology-mapping`](https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.en.md), [`price-action-arena`](https://github.com/AlphaMao1/price-action-arena/blob/main/README.en.md), [`progressive-investment-research`](https://github.com/AlphaMao1/progressive-investment-research/blob/main/README.en.md)) live in their own repositories; reusable skills live in `modules/`; non-public production systems are summarized under `architecture/`.
 - **Do the quantitative modules need paid financial terminals?** No — the reverse DCF solver uses zero-dependency Python stdlib, and the market-sizing workbook validator runs locally on public disclosures.
 
 ---
